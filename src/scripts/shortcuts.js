@@ -31,7 +31,7 @@ export function initShortcuts() {
     filtersEl.innerHTML = categories
       .map(
         (cat) =>
-          `<button class="chip-btn ${cat === active ? 'is-active' : ''}" type="button" data-cat="${cat}">${cat}</button>`
+          `<button class="tab-link ${cat === active ? 'is-active' : ''}" type="button" data-cat="${cat}">${cat}</button>`
       )
       .join('');
 
@@ -39,10 +39,10 @@ export function initShortcuts() {
     gridEl.innerHTML = items
       .map(
         (s) => `
-      <div class="shortcut-row">
+      <div class="keymap-row">
         <div>
-          <span class="shortcut-row__action">${s.action}</span>
-          <span class="shortcut-row__scope">${s.scope}</span>
+          <span class="keymap-row__action">${s.action}</span>
+          <span class="keymap-row__scope">${s.scope}</span>
         </div>
         <kbd>${s.keys}</kbd>
       </div>`

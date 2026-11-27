@@ -1,5 +1,4 @@
 import { MEDIA_SLOTS, renderMediaSlot } from './mediaConfig.js';
-import { initToolsShowcase } from './toolsShowcase.js';
 import { initShortcuts } from './shortcuts.js';
 
 function initScrollReveals() {
@@ -18,7 +17,7 @@ function initScrollReveals() {
         }
       }
     },
-    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    { threshold: 0.1, rootMargin: '0px 0px -36px 0px' }
   );
 
   nodes.forEach((el) => observer.observe(el));
@@ -29,8 +28,7 @@ function initMediaPlates() {
   plates.forEach((el) => {
     const key = el.dataset.mediaSlot;
     if (!key) return;
-    const slot = MEDIA_SLOTS[key];
-    if (slot?.src) {
+    if (MEDIA_SLOTS[key]?.src) {
       renderMediaSlot(el, key, '');
     }
   });
@@ -43,7 +41,7 @@ function initNavigation() {
   const drawer = document.getElementById('mobile-drawer');
   const drawerLinks = document.querySelectorAll('.mobile-drawer__link');
 
-  const sectionIds = navLinks
+  const targets = navLinks
     .map((a) => a.getAttribute('href')?.replace('#', ''))
     .filter(Boolean);
 
@@ -62,7 +60,7 @@ function initNavigation() {
       { rootMargin: '-35% 0px -50% 0px', threshold: 0 }
     );
 
-    sectionIds.forEach((id) => {
+    targets.forEach((id) => {
       const el = document.getElementById(id);
       if (el) sectionObserver.observe(el);
     });
@@ -113,6 +111,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollReveals();
   initNavigation();
   initMediaPlates();
-  initToolsShowcase();
   initShortcuts();
 });
