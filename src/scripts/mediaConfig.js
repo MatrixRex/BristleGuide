@@ -9,7 +9,7 @@ export const MEDIA_SLOTS = {
   hero: {
     src: './media/hero-cover.jpg',
     type: 'image',
-    alt: 'Sculpted 3D form painted with expressive vermilion, ochre, and Prussian-blue brushstrokes',
+    alt: 'Sculpted matte ceramic vessel painted with expressive vermilion, ochre, and Prussian-blue brushstrokes',
   },
   'tool-paint': {
     src: null,
