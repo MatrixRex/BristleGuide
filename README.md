@@ -5,8 +5,8 @@ An interactive, warm painterly sketchbook guide for **Bristle**, the 3D texture 
 ## Local Development
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 Vite provides instant Hot Module Replacement (HMR) while you edit `index.html`, `src/styles/`, or `src/scripts/`.
@@ -14,8 +14,8 @@ Vite provides instant Hot Module Replacement (HMR) while you edit `index.html`, 
 ## Production Build
 
 ```bash
-npm run build
-npm run preview
+pnpm build
+pnpm preview
 ```
 
 Outputs a self-contained static site into `dist/`.
