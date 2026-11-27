@@ -36,14 +36,13 @@ body {
   background-size: 220px 220px;
 }
 
-/* Subtle sketchbook margin rule on wide viewports */
 .page-shell {
   position: relative;
 }
 
 img,
 svg,
-canvas {
+video {
   display: block;
   max-width: 100%;
 }
@@ -241,8 +240,84 @@ h3 {
   height: 100%;
 }
 
-.bezel--interactive:hover {
-  transform: translateY(-3px);
+/* ==========================================================================
+   Editorial Media Plates (Real Video/Image or Animated SVG Graphic)
+   ========================================================================== */
+
+.media-plate__frame {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--ink-hairline);
+  background:
+    radial-gradient(circle at 22% 18%, rgba(201, 147, 59, 0.08), transparent 55%),
+    linear-gradient(180deg, #FCF9F3 0%, #F5EFE0 100%);
+  aspect-ratio: 16 / 10;
+  position: relative;
+  transition: opacity var(--dur-fast) var(--ease-spring), transform var(--dur-fast) var(--ease-spring);
+}
+
+.media-plate__frame.is-swapping {
+  opacity: 0.35;
+  transform: scale(0.99);
+}
+
+.media-plate__media,
+.plate-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.plate-svg__mono {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  fill: var(--ink-marginalia);
+}
+
+.media-plate__caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-marginalia);
+}
+
+/* Subtle Editorial SVG Animations */
+@keyframes svgFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes svgPulse {
+  0%, 100% { transform: scale(1); opacity: 0.92; }
+  50% { transform: scale(1.06); opacity: 0.72; }
+}
+
+@keyframes svgDraw {
+  from { stroke-dashoffset: 420; }
+  to { stroke-dashoffset: 0; }
+}
+
+.svg-float {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: svgFloat 4.2s var(--ease-spring) infinite;
+}
+
+.svg-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: svgPulse 3.6s var(--ease-spring) infinite;
+}
+
+.svg-stroke-draw {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: svgDraw 1.5s var(--ease-spring) forwards;
 }
 
 /* ==========================================================================
@@ -403,7 +478,6 @@ h3 {
   opacity: 0.75;
 }
 
-/* Hamburger Button */
 .nav-burger {
   display: none;
   width: 2.35rem;
@@ -424,23 +498,11 @@ h3 {
   transition: transform var(--dur-fast) var(--ease-spring);
 }
 
-.nav-burger span:first-child {
-  transform: translateY(-3.5px);
-}
+.nav-burger span:first-child { transform: translateY(-3.5px); }
+.nav-burger span:last-child { transform: translateY(3.5px); }
+.nav-burger[aria-expanded="true"] span:first-child { transform: rotate(45deg); }
+.nav-burger[aria-expanded="true"] span:last-child { transform: rotate(-45deg); }
 
-.nav-burger span:last-child {
-  transform: translateY(3.5px);
-}
-
-.nav-burger[aria-expanded="true"] span:first-child {
-  transform: rotate(45deg);
-}
-
-.nav-burger[aria-expanded="true"] span:last-child {
-  transform: rotate(-45deg);
-}
-
-/* Mobile Fullscreen Glass Overlay */
 .mobile-drawer {
   position: fixed;
   inset: 0;
@@ -482,8 +544,7 @@ h3 {
   transform: translateY(24px);
   transition:
     opacity var(--dur-med) var(--ease-spring),
-    transform var(--dur-med) var(--ease-spring),
-    color var(--dur-fast) var(--ease-spring);
+    transform var(--dur-med) var(--ease-spring);
 }
 
 .mobile-drawer__link span {
@@ -524,10 +585,9 @@ h3 {
 
 .reveal-delay-1 { transition-delay: 90ms; }
 .reveal-delay-2 { transition-delay: 180ms; }
-.reveal-delay-3 { transition-delay: 270ms; }
 
 /* ==========================================================================
-   Hero Section — Editorial Split + Interactive Sketchbook Canvas
+   Hero Section
    ========================================================================== */
 
 .hero {
@@ -541,7 +601,7 @@ h3 {
 
 .hero__grid {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: 1.02fr 0.98fr;
   gap: 3.5rem;
   align-items: center;
 }
@@ -578,95 +638,8 @@ h3 {
   color: var(--ink-primary);
 }
 
-.sketchpad-bezel {
-  position: relative;
-}
-
-.sketchpad__core {
-  padding: 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-}
-
-.sketchpad__bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-.sketchpad__presets {
-  display: inline-flex;
-  gap: 0.35rem;
-  background: var(--paper-folio);
-  padding: 0.25rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--ink-hairline);
-}
-
-.preset-btn {
-  padding: 0.32rem 0.78rem;
-  border-radius: var(--radius-pill);
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: var(--ink-secondary);
-  transition:
-    background-color var(--dur-fast) var(--ease-spring),
-    color var(--dur-fast) var(--ease-spring);
-}
-
-.preset-btn.is-active {
-  background: var(--paper-core);
-  color: var(--ink-primary);
-  box-shadow: 0 1px 4px rgba(35, 28, 23, 0.08);
-}
-
-.sketchpad__clear {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  padding: 0.32rem 0.7rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--ink-hairline-strong);
-  color: var(--ink-secondary);
-  transition: background-color var(--dur-fast) var(--ease-spring);
-}
-
-.sketchpad__clear:hover {
-  background: var(--paper-shell);
-  color: var(--ink-primary);
-}
-
-.sketchpad__canvas-wrap {
-  position: relative;
-  border-radius: 14px;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 20% 18%, rgba(201, 147, 59, 0.07), transparent 55%),
-    linear-gradient(180deg, #FCF9F3 0%, #F7F1E3 100%);
-  border: 1px solid var(--ink-hairline);
-  aspect-ratio: 4 / 3.4;
-}
-
-.sketchpad__canvas-wrap canvas {
-  width: 100%;
-  height: 100%;
-  cursor: crosshair;
-  touch-action: none;
-}
-
-.sketchpad__hint {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--ink-marginalia);
-}
-
 /* ==========================================================================
-   Chapter 01 — Quick Start & Studio Architecture (Asymmetrical Bento)
+   Chapter 01 — Quick Start & Studio Architecture (Bento)
    ========================================================================== */
 
 .bento-grid {
@@ -677,8 +650,6 @@ h3 {
 
 .bento-span-7 { grid-column: span 7; }
 .bento-span-5 { grid-column: span 5; }
-.bento-span-4 { grid-column: span 4; }
-.bento-span-8 { grid-column: span 8; }
 
 .step-list {
   list-style: none;
@@ -830,27 +801,13 @@ h3 {
   color: var(--ink-secondary);
 }
 
-.tool-stage__canvas-wrap {
-  border-radius: 14px;
-  overflow: hidden;
-  border: 1px solid var(--ink-hairline);
-  background: #FAF5EA;
-  aspect-ratio: 16 / 10;
-  margin-bottom: 1.35rem;
-  position: relative;
-}
-
-.tool-stage__canvas-wrap canvas {
-  width: 100%;
-  height: 100%;
-}
-
 .tool-stage__head {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
   gap: 0.75rem;
+  margin-top: 1.25rem;
   margin-bottom: 0.65rem;
 }
 
@@ -896,114 +853,20 @@ h3 {
 }
 
 /* ==========================================================================
-   Chapter 03 — Stroke & Pen Feel Lab
+   Chapter 03 — Stroke & Pen Feel
    ========================================================================== */
 
-.lab-grid {
+.split-spread {
   display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
+  grid-template-columns: 1.12fr 0.88fr;
   gap: 1.75rem;
   align-items: stretch;
 }
 
-.lab-controls {
+.flow-notes {
   display: flex;
   flex-direction: column;
-  gap: 1.15rem;
-}
-
-.control-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-}
-
-.control-group__top {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  font-size: 0.88rem;
-  font-weight: 600;
-}
-
-.control-group__val {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--pigment-vermilion);
-}
-
-input[type="range"] {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 6px;
-  border-radius: var(--radius-pill);
-  background: var(--paper-shell);
-  outline: none;
-}
-
-input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: var(--pigment-vermilion);
-  border: 2px solid var(--paper-core);
-  box-shadow: 0 2px 6px rgba(35, 28, 23, 0.22);
-  cursor: pointer;
-  transition: transform var(--dur-fast) var(--ease-spring);
-}
-
-input[type="range"]::-webkit-slider-thumb:hover {
-  transform: scale(1.15);
-}
-
-.segmented {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.35rem;
-  padding: 0.25rem;
-  border-radius: var(--radius-pill);
-  background: var(--paper-folio);
-  border: 1px solid var(--ink-hairline);
-}
-
-.segmented button {
-  padding: 0.42rem 0.75rem;
-  border-radius: var(--radius-pill);
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--ink-secondary);
-  transition:
-    background-color var(--dur-fast) var(--ease-spring),
-    color var(--dur-fast) var(--ease-spring);
-}
-
-.segmented button.is-active {
-  background: var(--paper-core);
-  color: var(--ink-primary);
-  box-shadow: 0 1px 4px rgba(35, 28, 23, 0.08);
-}
-
-.lab-canvas-wrap {
-  border-radius: 14px;
-  overflow: hidden;
-  border: 1px solid var(--ink-hairline);
-  background:
-    linear-gradient(90deg, rgba(35, 28, 23, 0.025) 1px, transparent 1px) 0 0 / 28px 28px,
-    linear-gradient(rgba(35, 28, 23, 0.025) 1px, transparent 1px) 0 0 / 28px 28px,
-    #FCF9F2;
-  min-height: 360px;
-  height: 100%;
-  position: relative;
-}
-
-.lab-canvas-wrap canvas {
-  width: 100%;
-  height: 100%;
-  cursor: crosshair;
-  touch-action: none;
+  gap: 1rem;
 }
 
 .methods-strip {
@@ -1033,7 +896,7 @@ input[type="range"]::-webkit-slider-thumb:hover {
 }
 
 /* ==========================================================================
-   Chapter 04 — Specimen Sheet (Tips, Grain, Wet Mix & Color Jitter)
+   Chapter 04 — Specimen Sheet (Tips, Grain, Wet Mix & Rendering)
    ========================================================================== */
 
 .specimen-grid {
@@ -1057,12 +920,18 @@ input[type="range"]::-webkit-slider-thumb:hover {
   transform: translateY(-3px);
 }
 
-.specimen-card canvas {
+.tip-glyph {
   width: 100%;
-  height: 110px;
+  height: 112px;
   border-radius: 10px;
   background: #F6EFE0;
   border: 1px solid var(--ink-hairline);
+  overflow: hidden;
+}
+
+.tip-glyph svg {
+  width: 100%;
+  height: 100%;
 }
 
 .specimen-card__title {
@@ -1084,7 +953,7 @@ input[type="range"]::-webkit-slider-thumb:hover {
 }
 
 /* ==========================================================================
-   Chapter 05 — Stencil Gizmo Sandbox & Surface Control
+   Chapter 05 — Stencil & Surface Control
    ========================================================================== */
 
 .stencil-grid {
@@ -1092,64 +961,6 @@ input[type="range"]::-webkit-slider-thumb:hover {
   grid-template-columns: 1.15fr 0.85fr;
   gap: 2rem;
   align-items: start;
-}
-
-.stencil-stage {
-  border-radius: 14px;
-  overflow: hidden;
-  border: 1px solid var(--ink-hairline);
-  background: #F4ECDC;
-  aspect-ratio: 16 / 11;
-  position: relative;
-}
-
-.stencil-stage canvas {
-  width: 100%;
-  height: 100%;
-  touch-action: none;
-}
-
-.stencil-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 1rem;
-}
-
-.chip-btn {
-  padding: 0.42rem 0.85rem;
-  border-radius: var(--radius-pill);
-  background: var(--paper-folio);
-  border: 1px solid var(--ink-hairline-strong);
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--ink-secondary);
-  transition:
-    background-color var(--dur-fast) var(--ease-spring),
-    color var(--dur-fast) var(--ease-spring),
-    transform var(--dur-fast) var(--ease-press);
-}
-
-.chip-btn:hover {
-  background: var(--paper-shell);
-  color: var(--ink-primary);
-}
-
-.chip-btn.is-active {
-  background: var(--pigment-prussian);
-  color: var(--paper-core);
-  border-color: var(--pigment-prussian);
-}
-
-.chip-btn--vermilion {
-  background: var(--pigment-vermilion);
-  color: var(--paper-core);
-  border-color: var(--pigment-vermilion);
-}
-
-.chip-btn--vermilion:hover {
-  background: #B13F1B;
-  color: var(--paper-core);
 }
 
 /* ==========================================================================
@@ -1190,6 +1001,31 @@ input[type="range"]::-webkit-slider-thumb:hover {
   flex-wrap: wrap;
   gap: 0.45rem;
   margin-bottom: 1.75rem;
+}
+
+.chip-btn {
+  padding: 0.42rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: var(--paper-folio);
+  border: 1px solid var(--ink-hairline-strong);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  transition:
+    background-color var(--dur-fast) var(--ease-spring),
+    color var(--dur-fast) var(--ease-spring),
+    transform var(--dur-fast) var(--ease-press);
+}
+
+.chip-btn:hover {
+  background: var(--paper-shell);
+  color: var(--ink-primary);
+}
+
+.chip-btn.is-active {
+  background: var(--pigment-prussian);
+  color: var(--paper-core);
+  border-color: var(--pigment-prussian);
 }
 
 .shortcuts-grid {
@@ -1259,7 +1095,7 @@ input[type="range"]::-webkit-slider-thumb:hover {
   .hero__grid,
   .section-header--split,
   .tools-layout,
-  .lab-grid,
+  .split-spread,
   .stencil-grid,
   .library-split {
     grid-template-columns: 1fr;
@@ -1294,9 +1130,7 @@ input[type="range"]::-webkit-slider-thumb:hover {
   }
 
   .bento-span-7,
-  .bento-span-5,
-  .bento-span-4,
-  .bento-span-8 {
+  .bento-span-5 {
     grid-column: span 12;
   }
 
@@ -1313,7 +1147,6 @@ input[type="range"]::-webkit-slider-thumb:hover {
   }
 }
 
-/* Respect Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1323,17 +1156,17 @@ input[type="range"]::-webkit-slider-thumb:hover {
   .ink-underline path,
   .btn-pill,
   .bezel,
-  .tool-tab {
+  .tool-tab,
+  .svg-float,
+  .svg-pulse,
+  .svg-stroke-draw {
     transition: none !important;
     animation: none !important;
+    stroke-dashoffset: 0 !important;
   }
 
   .reveal {
     opacity: 1;
     transform: none;
-  }
-
-  .ink-underline path {
-    stroke-dashoffset: 0;
   }
 }

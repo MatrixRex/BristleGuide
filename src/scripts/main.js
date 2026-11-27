@@ -1,8 +1,5 @@
-import { initHeroCanvas } from './heroCanvas.js';
+import { MEDIA_SLOTS, renderMediaSlot } from './mediaConfig.js';
 import { initToolsShowcase } from './toolsShowcase.js';
-import { initStrokeLab } from './strokeLab.js';
-import { initSpecimenSwatches } from './specimenSwatches.js';
-import { initStencilDemo } from './stencilDemo.js';
 import { initShortcuts } from './shortcuts.js';
 
 function initScrollReveals() {
@@ -25,6 +22,18 @@ function initScrollReveals() {
   );
 
   nodes.forEach((el) => observer.observe(el));
+}
+
+function initMediaPlates() {
+  const plates = document.querySelectorAll('[data-media-slot]');
+  plates.forEach((el) => {
+    const key = el.dataset.mediaSlot;
+    if (!key) return;
+    const slot = MEDIA_SLOTS[key];
+    if (slot?.src) {
+      renderMediaSlot(el, key, '');
+    }
+  });
 }
 
 function initNavigation() {
@@ -59,7 +68,6 @@ function initNavigation() {
     });
   }
 
-  // Smooth rAF-throttled progress bar (transform: scaleX only)
   if (progressBar) {
     let ticking = false;
     const updateProgress = () => {
@@ -82,7 +90,6 @@ function initNavigation() {
     updateProgress();
   }
 
-  // Mobile drawer toggle
   if (burger && drawer) {
     const setOpen = (open) => {
       burger.setAttribute('aria-expanded', String(open));
@@ -105,10 +112,7 @@ function initNavigation() {
 document.addEventListener('DOMContentLoaded', () => {
   initScrollReveals();
   initNavigation();
-  initHeroCanvas();
+  initMediaPlates();
   initToolsShowcase();
-  initStrokeLab();
-  initSpecimenSwatches();
-  initStencilDemo();
   initShortcuts();
 });

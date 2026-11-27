@@ -6,7 +6,7 @@
     <title>Bristle — The Painter's Sketchbook Guide</title>
     <meta
       name="description"
-      content="An interactive painterly sketchbook guide to Bristle, the GPU-accelerated 3D texture paint brush engine for Blender 5.2+."
+      content="An artistic sketchbook guide to Bristle, the GPU-accelerated 3D texture paint brush engine for Blender 5.2+."
     />
     <link rel="icon" type="image/png" href="./logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,7 +19,6 @@
     <link rel="stylesheet" href="./src/styles/main.css" />
   </head>
   <body>
-    <!-- Fixed subtle cotton-paper grain overlay -->
     <div class="paper-grain" aria-hidden="true"></div>
 
     <!-- Floating Fluid-Island Navigation -->
@@ -32,7 +31,7 @@
         <ul class="nav-links">
           <li><a class="nav-link" href="#start">Start</a></li>
           <li><a class="nav-link" href="#tools">Tools</a></li>
-          <li><a class="nav-link" href="#stroke-lab">Stroke Lab</a></li>
+          <li><a class="nav-link" href="#stroke-lab">Pen Flow</a></li>
           <li><a class="nav-link" href="#specimens">Brush Engine</a></li>
           <li><a class="nav-link" href="#stencil">Stencil</a></li>
           <li><a class="nav-link" href="#library">Library</a></li>
@@ -67,7 +66,7 @@
 
     <main id="top" class="page-shell">
       <!-- =================================================================
-           HERO — Editorial Split + Live Sketchpad
+           HERO — Editorial Split + 3D Showcase Media Plate
            ================================================================= -->
       <section class="hero">
         <div class="container hero__grid">
@@ -97,8 +96,8 @@
                 <span>Explore the 6 Tools</span>
                 <span class="btn-pill__icon" aria-hidden="true">&#8599;</span>
               </a>
-              <a class="btn-pill btn-pill--secondary" href="#stroke-lab">
-                <span>Try the Stroke Lab</span>
+              <a class="btn-pill btn-pill--secondary" href="#shortcuts">
+                <span>Field Shortcuts</span>
                 <span class="btn-pill__icon" aria-hidden="true">&#8594;</span>
               </a>
             </div>
@@ -115,22 +114,30 @@
             </div>
           </div>
 
-          <div class="bezel sketchpad-bezel">
-            <div class="bezel__core sketchpad__core">
-              <div class="sketchpad__bar">
-                <div class="sketchpad__presets" role="group" aria-label="Hero brush presets">
-                  <button class="preset-btn is-active" type="button" data-hero-preset="ink">Vermilion Ink</button>
-                  <button class="preset-btn" type="button" data-hero-preset="rake">Dry Rake</button>
-                  <button class="preset-btn" type="button" data-hero-preset="wet">Wet Mix</button>
-                </div>
-                <button class="sketchpad__clear" type="button" id="hero-clear">Clear sheet</button>
+          <div class="bezel">
+            <div class="bezel__core" style="padding: 1rem;">
+              <div class="media-plate__frame" data-media-slot="hero">
+                <svg class="plate-svg" viewBox="0 0 640 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="hero-form" cx="40%" cy="35%" r="60%">
+                      <stop offset="0%" stop-color="#FAF4E8"/>
+                      <stop offset="68%" stop-color="#EBDDC6"/>
+                      <stop offset="100%" stop-color="#D6C3A5"/>
+                    </radialGradient>
+                  </defs>
+                  <circle cx="320" cy="200" r="146" fill="url(#hero-form)" stroke="#231C17" stroke-opacity="0.16" stroke-width="1.5"/>
+                  <ellipse cx="320" cy="200" rx="146" ry="48" transform="rotate(-10 320 200)" stroke="#231C17" stroke-opacity="0.09" stroke-dasharray="4 5"/>
+                  <ellipse cx="320" cy="200" rx="52" ry="146" transform="rotate(-10 320 200)" stroke="#C84B24" stroke-opacity="0.42" stroke-width="1.5" stroke-dasharray="6 5"/>
+                  <path class="svg-stroke-draw" d="M196 226 C248 148 318 158 356 202 C386 236 422 222 452 174" stroke="#C84B24" stroke-width="26" stroke-linecap="round" stroke-opacity="0.9"/>
+                  <path class="svg-stroke-draw" d="M214 252 C264 206 312 212 346 238" stroke="#1F3B4D" stroke-width="12" stroke-linecap="round" stroke-opacity="0.72"/>
+                  <circle class="svg-float" cx="452" cy="174" r="24" stroke="#231C17" stroke-width="1.5" fill="rgba(200,75,36,0.08)"/>
+                  <circle class="svg-float" cx="452" cy="174" r="3" fill="#231C17"/>
+                  <text x="246" y="376" class="plate-svg__mono">PLATE 00 &middot; 3D SPHERE BRUSH</text>
+                </svg>
               </div>
-              <div class="sketchpad__canvas-wrap">
-                <canvas id="hero-canvas" aria-label="Interactive sketchbook canvas"></canvas>
-              </div>
-              <div class="sketchpad__hint">
-                <span>Draw directly on the sheet &mdash; drag to paint</span>
-                <span>24+ blend modes &middot; UV-seam free</span>
+              <div class="media-plate__caption">
+                <span>3D sphere brush crossing UV islands on the GPU</span>
+                <span>24+ blend modes</span>
               </div>
             </div>
           </div>
@@ -309,8 +316,10 @@
 
             <div class="bezel reveal reveal-delay-1">
               <div class="bezel__core">
-                <div class="tool-stage__canvas-wrap">
-                  <canvas id="tool-stage-canvas" aria-label="Animated tool demonstration"></canvas>
+                <div class="media-plate__frame" id="tool-stage-media"></div>
+                <div class="media-plate__caption">
+                  <span id="tool-stage-caption">3D Paint · GPU stamps &amp; blend modes across UV seams</span>
+                  <span>Viewport Plate</span>
                 </div>
                 <div class="tool-stage__head">
                   <h3 class="tool-stage__name" id="tool-stage-name">3D Paint</h3>
@@ -325,7 +334,7 @@
       </section>
 
       <!-- =================================================================
-           CHAPTER 03 — Stroke & Pen Feel Lab
+           CHAPTER 03 — Stroke & Pen Feel
            ================================================================= -->
       <section id="stroke-lab" class="section section--folio">
         <div class="container">
@@ -338,60 +347,66 @@
               <h2 class="section-title">StreamLine, Taper &amp; <em>Airbrush</em></h2>
             </div>
             <p class="marginalia">
-              Tune the sliders below and draw on the grid. Watch the StreamLine leash circle pull
-              the brush behind your pointer, then release to see end-taper replay in action.
+              Every stroke runs through Bristle's pure-Python/NumPy path sampler before hitting the
+              GPU, keeping pen dynamics, leash smoothing, and end-taper replay razor sharp.
             </p>
           </div>
 
-          <div class="lab-grid">
+          <div class="split-spread">
             <div class="bezel reveal">
-              <div class="bezel__core lab-controls">
-                <div class="control-group">
-                  <span class="control-group__top">
-                    <span>Emission</span>
-                    <span class="control-group__val" id="lab-emission-label">Distance</span>
-                  </span>
-                  <div class="segmented" role="group" aria-label="Emission mode">
-                    <button type="button" class="is-active" data-emission="DISTANCE">Distance</button>
-                    <button type="button" data-emission="AIRBRUSH">Airbrush</button>
-                  </div>
+              <div class="bezel__core" style="padding: 1rem;">
+                <div class="media-plate__frame" data-media-slot="stroke-flow">
+                  <svg class="plate-svg" viewBox="0 0 640 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M90 265 C180 120 290 310 385 155 C445 85 510 170 545 145" stroke="#231C17" stroke-opacity="0.18" stroke-width="2" stroke-dasharray="5 5"/>
+                    <path class="svg-stroke-draw" d="M90 265 C180 128 286 292 374 168 C406 122 442 130 474 146" stroke="#C84B24" stroke-width="18" stroke-linecap="round" stroke-opacity="0.88"/>
+                    <circle cx="545" cy="145" r="46" stroke="#1F3B4D" stroke-width="1.5" stroke-dasharray="4 4" fill="rgba(31,59,77,0.05)"/>
+                    <line x1="545" y1="145" x2="474" y2="146" stroke="#1F3B4D" stroke-width="1.5"/>
+                    <circle cx="545" cy="145" r="4" fill="#1F3B4D"/>
+                    <circle class="svg-float" cx="474" cy="146" r="7" fill="#C84B24" stroke="#FBF8F1" stroke-width="2"/>
+                    <text x="82" y="308" class="plate-svg__mono">START TAPER</text>
+                    <text x="488" y="212" class="plate-svg__mono">LEASH CIRCLE</text>
+                  </svg>
                 </div>
-
-                <div class="control-group">
-                  <label class="control-group__top" for="lab-streamline">
-                    <span>StreamLine (Leash)</span>
-                    <span class="control-group__val" id="lab-streamline-val">35%</span>
-                  </label>
-                  <input id="lab-streamline" type="range" min="0" max="100" value="35" />
-                </div>
-
-                <div class="control-group">
-                  <label class="control-group__top" for="lab-taper">
-                    <span>Start &amp; End Taper</span>
-                    <span class="control-group__val" id="lab-taper-val">45%</span>
-                  </label>
-                  <input id="lab-taper" type="range" min="0" max="100" value="45" />
-                </div>
-
-                <div class="control-group">
-                  <label class="control-group__top" for="lab-spacing">
-                    <span>Spacing</span>
-                    <span class="control-group__val" id="lab-spacing-val">12%</span>
-                  </label>
-                  <input id="lab-spacing" type="range" min="4" max="85" value="12" />
-                </div>
-
-                <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 0.5rem;">
-                  <span class="marginalia">Hold still in Airbrush mode to spray</span>
-                  <button class="sketchpad__clear" type="button" id="lab-clear">Clear</button>
+                <div class="media-plate__caption">
+                  <span>StreamLine leash, pen-up taper replay &amp; Airbrush emission</span>
+                  <span>Pen Flow</span>
                 </div>
               </div>
             </div>
 
-            <div class="bezel reveal reveal-delay-1">
-              <div class="bezel__core" style="padding: 1rem;">
-                <div class="lab-canvas-wrap">
-                  <canvas id="stroke-lab-canvas" aria-label="Interactive stroke lab canvas"></canvas>
+            <div class="flow-notes reveal reveal-delay-1">
+              <div class="bezel">
+                <div class="bezel__core">
+                  <span class="spec-chip__label">Stabilization Segment</span>
+                  <h3 style="font-size: 1.55rem; margin-bottom: 0.4rem;">StreamLine &amp; Visible Leash</h3>
+                  <p style="color: var(--ink-secondary); font-size: 0.9rem; margin: 0;">
+                    <strong>StreamLine</strong> pulls the brush on a string with a visible leash
+                    circle and catches up on pen-up. Pair with time-window <strong>Stabilization</strong>
+                    and <strong>Pressure Smoothing</strong>.
+                  </p>
+                </div>
+              </div>
+
+              <div class="bezel">
+                <div class="bezel__core">
+                  <span class="spec-chip__label">Emission &amp; Taper</span>
+                  <h3 style="font-size: 1.55rem; margin-bottom: 0.4rem;">Distance, Airbrush &amp; Replay</h3>
+                  <p style="color: var(--ink-secondary); font-size: 0.9rem; margin: 0;">
+                    Switch between <strong>Distance</strong> (arc-length spacing) and
+                    <strong>Airbrush</strong> (sprays by <em>Rate</em> while held). <strong>Taper
+                    Start/End</strong> thins size and opacity in brush widths, replayed cleanly on pen-up.
+                  </p>
+                </div>
+              </div>
+
+              <div class="bezel">
+                <div class="bezel__core">
+                  <span class="spec-chip__label">Pen Dynamics</span>
+                  <h3 style="font-size: 1.55rem; margin-bottom: 0.4rem;">Custom Pressure Curves</h3>
+                  <p style="color: var(--ink-secondary); font-size: 0.9rem; margin: 0;">
+                    Drive Size, Strength, and Flow from stylus pressure with <strong>Min Size</strong>
+                    and editable curves (Linear, Ease In, Ease Out, Ease In-Out, or Custom).
+                  </p>
                 </div>
               </div>
             </div>
@@ -441,32 +456,79 @@
 
           <div class="specimen-grid reveal">
             <article class="specimen-card">
-              <canvas data-specimen="round" aria-label="Round tip specimen"></canvas>
+              <div class="tip-glyph">
+                <svg viewBox="0 0 280 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="tg-round" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#C84B24" stop-opacity="0.95"/>
+                      <stop offset="55%" stop-color="#C84B24" stop-opacity="0.65"/>
+                      <stop offset="100%" stop-color="#C84B24" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <circle cx="140" cy="56" r="40" fill="url(#tg-round)"/>
+                </svg>
+              </div>
               <h3 class="specimen-card__title">Round</h3>
               <p>Classic sphere stamp with Hardness, Aspect flatten, and custom Falloff curves.</p>
             </article>
+
             <article class="specimen-card">
-              <canvas data-specimen="flat" aria-label="Flat Chisel tip specimen"></canvas>
+              <div class="tip-glyph">
+                <svg viewBox="0 0 280 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <g transform="translate(140 56) rotate(-18)">
+                    <rect x="-46" y="-14" width="92" height="28" rx="7" fill="#1F3B4D" fill-opacity="0.86"/>
+                    <line x1="-38" y1="-5" x2="38" y2="-5" stroke="#FBF8F1" stroke-opacity="0.28" stroke-width="2"/>
+                    <line x1="-34" y1="5" x2="34" y2="5" stroke="#FBF8F1" stroke-opacity="0.22" stroke-width="1.5"/>
+                  </g>
+                </svg>
+              </div>
               <h3 class="specimen-card__title">Flat / Chisel</h3>
               <p>Calligraphic chisel with Aspect, Corner Roundness, and bristle tooth streaks.</p>
             </article>
+
             <article class="specimen-card">
-              <canvas data-specimen="polygon" aria-label="Polygon tip specimen"></canvas>
+              <div class="tip-glyph">
+                <svg viewBox="0 0 280 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <polygon points="140,20 172,38 172,74 140,92 108,74 108,38" fill="#C9933B" fill-opacity="0.82" stroke="#231C17" stroke-opacity="0.18" stroke-width="1.5"/>
+                </svg>
+              </div>
               <h3 class="specimen-card__title">Polygon</h3>
               <p>3&ndash;12 sided geometric stamp with configurable corner roundness and surface tooth.</p>
             </article>
+
             <article class="specimen-card">
-              <canvas data-specimen="rake" aria-label="Rake tip specimen"></canvas>
+              <div class="tip-glyph">
+                <svg viewBox="0 0 280 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <g fill="#231C17" fill-opacity="0.78">
+                    <circle cx="118" cy="36" r="4"/><circle cx="140" cy="32" r="5"/><circle cx="162" cy="38" r="3.5"/>
+                    <circle cx="110" cy="54" r="4.5"/><circle cx="132" cy="52" r="5.5"/><circle cx="154" cy="56" r="4.5"/><circle cx="170" cy="54" r="3"/>
+                    <circle cx="120" cy="72" r="3.5"/><circle cx="142" cy="74" r="5"/><circle cx="160" cy="70" r="4"/>
+                  </g>
+                </svg>
+              </div>
               <h3 class="specimen-card__title">Rake</h3>
               <p>Multi-strand bristles (Hair, Comb, or Dry Bristle). Auto-sets Spacing to 0.02.</p>
             </article>
+
             <article class="specimen-card">
-              <canvas data-specimen="sponge" aria-label="Sponge tip specimen"></canvas>
+              <div class="tip-glyph">
+                <svg viewBox="0 0 280 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <g fill="#5C7A67" fill-opacity="0.65">
+                    <circle cx="122" cy="44" r="9"/><circle cx="144" cy="38" r="11"/><circle cx="162" cy="52" r="8"/>
+                    <circle cx="116" cy="64" r="7"/><circle cx="138" cy="62" r="12"/><circle cx="156" cy="72" r="9"/>
+                  </g>
+                </svg>
+              </div>
               <h3 class="specimen-card__title">Sponge</h3>
               <p>Organic porous dab with Pore Size, Density, and Roughness for stippling and skin.</p>
             </article>
+
             <article class="specimen-card">
-              <canvas data-specimen="image" aria-label="Image tip specimen"></canvas>
+              <div class="tip-glyph">
+                <svg viewBox="0 0 280 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M140 20 L149 47 L176 56 L149 65 L140 92 L131 65 L104 56 L131 47 Z" fill="#C84B24" fill-opacity="0.8"/>
+                </svg>
+              </div>
               <h3 class="specimen-card__title">Image Tip</h3>
               <p>Any greyscale image or imported <kbd>.abr</kbd> / <kbd>.brushset</kbd> stamp, invertible.</p>
             </article>
@@ -516,7 +578,7 @@
       </section>
 
       <!-- =================================================================
-           CHAPTER 05 — Stencil Gizmo & Surface Control
+           CHAPTER 05 — Stencil & Surface Control
            ================================================================= -->
       <section id="stencil" class="section section--folio">
         <div class="container">
@@ -529,24 +591,38 @@
               <h2 class="section-title">On-screen <em>Stencil Gizmo</em> &amp; Surface Locks</h2>
             </div>
             <p class="marginalia">
-              Drag the stencil center to move, a corner to scale, or the top knob to rotate.
-              Click <strong>Stamp</strong> to project the entire stencil onto the form at once.
+              No hidden shortcuts required — grab the stencil corners to scale, the top knob to
+              rotate (with Ctrl 15&deg; snap), or the center to move.
             </p>
           </div>
 
           <div class="stencil-grid">
             <div class="bezel reveal">
               <div class="bezel__core" style="padding: 1rem;">
-                <div class="stencil-stage">
-                  <canvas id="stencil-canvas" aria-label="Interactive stencil gizmo sandbox"></canvas>
+                <div class="media-plate__frame" data-media-slot="stencil-gizmo">
+                  <svg class="plate-svg" viewBox="0 0 640 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="320" cy="208" r="136" fill="#E8DEC9" stroke="#231C17" stroke-opacity="0.16" stroke-width="1.5"/>
+                    <g transform="translate(320 208) rotate(-9)">
+                      <rect x="-86" y="-86" width="172" height="172" fill="rgba(251,248,241,0.45)" stroke="#1F3B4D" stroke-width="1.75"/>
+                      <circle cx="0" cy="0" r="46" stroke="#C84B24" stroke-width="3.5" stroke-opacity="0.8"/>
+                      <ellipse cx="0" cy="-26" rx="11" ry="20" fill="#1F3B4D" fill-opacity="0.72"/>
+                      <ellipse cx="0" cy="26" rx="11" ry="20" fill="#1F3B4D" fill-opacity="0.72"/>
+                      <ellipse cx="-26" cy="0" rx="20" ry="11" fill="#1F3B4D" fill-opacity="0.72"/>
+                      <ellipse cx="26" cy="0" rx="20" ry="11" fill="#1F3B4D" fill-opacity="0.72"/>
+                      <line x1="0" y1="-86" x2="0" y2="-118" stroke="#1F3B4D" stroke-width="1.75"/>
+                      <circle cx="0" cy="-118" r="7" fill="#C84B24" stroke="#1F3B4D" stroke-width="1.5"/>
+                      <circle cx="-86" cy="-86" r="6" fill="#FBF8F1" stroke="#1F3B4D" stroke-width="1.5"/>
+                      <circle cx="86" cy="-86" r="6" fill="#FBF8F1" stroke="#1F3B4D" stroke-width="1.5"/>
+                      <circle cx="86" cy="86" r="6" fill="#FBF8F1" stroke="#1F3B4D" stroke-width="1.5"/>
+                      <circle cx="-86" cy="86" r="6" fill="#FBF8F1" stroke="#1F3B4D" stroke-width="1.5"/>
+                      <circle cx="0" cy="0" r="5" fill="#1F3B4D"/>
+                    </g>
+                    <text x="206" y="376" class="plate-svg__mono">ON-SCREEN TRANSFORM GIZMO</text>
+                  </svg>
                 </div>
-                <div class="stencil-toolbar">
-                  <button class="chip-btn is-active" type="button" id="stencil-mode-btn">Mode: Mask</button>
-                  <button class="chip-btn" type="button" id="stencil-flip-h">Flip H</button>
-                  <button class="chip-btn" type="button" id="stencil-flip-v">Flip V</button>
-                  <button class="chip-btn" type="button" id="stencil-invert">Invert</button>
-                  <button class="chip-btn chip-btn--vermilion" type="button" id="stencil-stamp">Stamp Now</button>
-                  <button class="chip-btn" type="button" id="stencil-reset">Reset</button>
+                <div class="media-plate__caption">
+                  <span>On-screen Stencil gizmo &middot; Move, Scale, Rotate &amp; Stamp</span>
+                  <span>Mask / Color</span>
                 </div>
               </div>
             </div>
@@ -559,7 +635,9 @@
                   <p style="color: var(--ink-secondary); font-size: 0.9rem; margin: 0;">
                     In <strong>Mask</strong> mode, brightness lets your brush color through. In
                     <strong>Color</strong> mode, 3D Paint and 3D Fill paint the stencil's own colors.
-                    Shortcuts: <kbd>Alt+RMB</kbd> move, <kbd>+Shift</kbd> scale, <kbd>+Ctrl</kbd> rotate.
+                    Click <strong>Stamp</strong> to project the whole stencil at once with depth
+                    occlusion. Shortcuts: <kbd>Alt+RMB</kbd> move, <kbd>+Shift</kbd> scale,
+                    <kbd>+Ctrl</kbd> rotate.
                   </p>
                 </div>
               </div>
