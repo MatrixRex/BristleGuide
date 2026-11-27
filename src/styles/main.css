@@ -1,0 +1,1339 @@
+/* ==========================================================================
+   Bristle — Warm Painterly Sketchbook Stylesheet
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--paper-ground);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper-ground);
+  color: var(--ink-primary);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* Fixed Paper Grain Overlay (never attached to scrolling containers) */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-grain);
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+/* Subtle sketchbook margin rule on wide viewports */
+.page-shell {
+  position: relative;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+code,
+kbd {
+  font-family: var(--font-mono);
+}
+
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.16rem 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink-primary);
+  background: var(--paper-core);
+  border: 1px solid var(--ink-hairline-strong);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  box-shadow: 0 1px 0 rgba(35, 28, 23, 0.04);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Layout & Macro-Whitespace
+   ========================================================================== */
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 2rem;
+}
+
+.section {
+  position: relative;
+  padding-block: 6.5rem;
+}
+
+.section--folio {
+  background-color: var(--paper-folio);
+  border-top: 1px solid var(--ink-hairline);
+  border-bottom: 1px solid var(--ink-hairline);
+}
+
+.section-header {
+  max-width: 720px;
+  margin-bottom: 3.5rem;
+}
+
+.section-header--split {
+  max-width: none;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 3rem;
+  align-items: end;
+}
+
+/* Eyebrow Pill & Marginalia */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: var(--paper-shell);
+  border: 1px solid var(--ink-hairline);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  margin-bottom: 1.25rem;
+}
+
+.eyebrow__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pigment-vermilion);
+}
+
+.eyebrow__dot--prussian { background: var(--pigment-prussian); }
+.eyebrow__dot--ochre { background: var(--pigment-ochre); }
+.eyebrow__dot--sage { background: var(--pigment-sage); }
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin: 0;
+}
+
+.display-title {
+  font-size: clamp(3rem, 6.2vw, 5.4rem);
+  line-height: 0.98;
+}
+
+.section-title {
+  font-size: clamp(2.25rem, 4.2vw, 3.6rem);
+  margin-bottom: 1rem;
+}
+
+.section-title em,
+.display-title em {
+  font-style: italic;
+  color: var(--pigment-vermilion);
+}
+
+.lead {
+  font-size: clamp(1.05rem, 1.35vw, 1.22rem);
+  color: var(--ink-secondary);
+  line-height: 1.7;
+  margin: 0;
+}
+
+.marginalia {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-marginalia);
+  line-height: 1.55;
+}
+
+/* Hand-drawn SVG underline accent */
+.ink-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.ink-underline svg {
+  position: absolute;
+  left: -2%;
+  bottom: -0.14em;
+  width: 104%;
+  height: 0.28em;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.ink-underline path {
+  stroke: var(--pigment-vermilion);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  fill: none;
+  stroke-dasharray: 240;
+  stroke-dashoffset: 240;
+  transition: stroke-dashoffset 1100ms var(--ease-spring) 200ms;
+}
+
+.is-visible .ink-underline path,
+.hero .ink-underline path {
+  stroke-dashoffset: 0;
+}
+
+/* ==========================================================================
+   Double-Bezel (Doppelrand) Card Architecture
+   ========================================================================== */
+
+.bezel {
+  background: var(--paper-shell);
+  border: 1px solid var(--ink-hairline);
+  border-radius: var(--radius-outer);
+  padding: var(--radius-bezel-pad);
+  box-shadow: var(--shadow-paper);
+  transition:
+    transform var(--dur-med) var(--ease-spring),
+    box-shadow var(--dur-med) var(--ease-spring);
+}
+
+.bezel__core {
+  background: var(--paper-core);
+  border-radius: var(--radius-inner);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-inset-highlight);
+  height: 100%;
+}
+
+.bezel--interactive:hover {
+  transform: translateY(-3px);
+}
+
+/* ==========================================================================
+   Button-in-Button CTA Architecture
+   ========================================================================== */
+
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.45rem 0.5rem 0.45rem 1.35rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition:
+    transform var(--dur-fast) var(--ease-press),
+    background-color var(--dur-fast) var(--ease-spring),
+    box-shadow var(--dur-fast) var(--ease-spring);
+}
+
+.btn-pill:active {
+  transform: scale(0.97);
+}
+
+.btn-pill--primary {
+  background: var(--ink-primary);
+  color: var(--paper-core);
+  box-shadow: 0 8px 20px -8px rgba(35, 28, 23, 0.45);
+}
+
+.btn-pill--primary:hover {
+  background: #332922;
+}
+
+.btn-pill--secondary {
+  background: var(--paper-core);
+  color: var(--ink-primary);
+  border: 1px solid var(--ink-hairline-strong);
+}
+
+.btn-pill--secondary:hover {
+  background: var(--paper-shell);
+}
+
+.btn-pill__icon {
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  transition: transform var(--dur-fast) var(--ease-spring);
+}
+
+.btn-pill--primary .btn-pill__icon {
+  background: rgba(251, 248, 241, 0.14);
+}
+
+.btn-pill--secondary .btn-pill__icon {
+  background: rgba(35, 28, 23, 0.06);
+}
+
+.btn-pill:hover .btn-pill__icon {
+  transform: translate(2px, -2px) scale(1.06);
+}
+
+/* ==========================================================================
+   Floating Fluid-Island Navigation
+   ========================================================================== */
+
+.nav-wrap {
+  position: fixed;
+  top: 1.15rem;
+  left: 0;
+  right: 0;
+  z-index: var(--z-nav);
+  display: flex;
+  justify-content: center;
+  padding-inline: 1rem;
+  pointer-events: none;
+}
+
+.nav-island {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.5rem 0.4rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: rgba(251, 248, 241, 0.84);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--ink-hairline-strong);
+  box-shadow: var(--shadow-island);
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding-right: 0.65rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+}
+
+.nav-brand img {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.42rem 0.78rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  transition:
+    color var(--dur-fast) var(--ease-spring),
+    background-color var(--dur-fast) var(--ease-spring);
+}
+
+.nav-link:hover {
+  color: var(--ink-primary);
+  background: rgba(35, 28, 23, 0.05);
+}
+
+.nav-link.is-active {
+  color: var(--paper-core);
+  background: var(--pigment-vermilion);
+}
+
+.nav-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--pigment-vermilion);
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0.75;
+}
+
+/* Hamburger Button */
+.nav-burger {
+  display: none;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  background: rgba(35, 28, 23, 0.05);
+  position: relative;
+}
+
+.nav-burger span {
+  position: absolute;
+  width: 15px;
+  height: 1.5px;
+  background: var(--ink-primary);
+  border-radius: 2px;
+  transition: transform var(--dur-fast) var(--ease-spring);
+}
+
+.nav-burger span:first-child {
+  transform: translateY(-3.5px);
+}
+
+.nav-burger span:last-child {
+  transform: translateY(3.5px);
+}
+
+.nav-burger[aria-expanded="true"] span:first-child {
+  transform: rotate(45deg);
+}
+
+.nav-burger[aria-expanded="true"] span:last-child {
+  transform: rotate(-45deg);
+}
+
+/* Mobile Fullscreen Glass Overlay */
+.mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  background: rgba(247, 242, 231, 0.92);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5rem 2rem 2rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-med) var(--ease-spring);
+}
+
+.mobile-drawer.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-drawer__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.mobile-drawer__link {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  color: var(--ink-primary);
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity var(--dur-med) var(--ease-spring),
+    transform var(--dur-med) var(--ease-spring),
+    color var(--dur-fast) var(--ease-spring);
+}
+
+.mobile-drawer__link span {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-marginalia);
+}
+
+.mobile-drawer.is-open .mobile-drawer__link {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mobile-drawer.is-open li:nth-child(1) .mobile-drawer__link { transition-delay: 60ms; }
+.mobile-drawer.is-open li:nth-child(2) .mobile-drawer__link { transition-delay: 110ms; }
+.mobile-drawer.is-open li:nth-child(3) .mobile-drawer__link { transition-delay: 160ms; }
+.mobile-drawer.is-open li:nth-child(4) .mobile-drawer__link { transition-delay: 210ms; }
+.mobile-drawer.is-open li:nth-child(5) .mobile-drawer__link { transition-delay: 260ms; }
+.mobile-drawer.is-open li:nth-child(6) .mobile-drawer__link { transition-delay: 310ms; }
+.mobile-drawer.is-open li:nth-child(7) .mobile-drawer__link { transition-delay: 360ms; }
+
+/* ==========================================================================
+   Scroll Entry Animations
+   ========================================================================== */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity var(--dur-slow) var(--ease-spring),
+    transform var(--dur-slow) var(--ease-spring);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 90ms; }
+.reveal-delay-2 { transition-delay: 180ms; }
+.reveal-delay-3 { transition-delay: 270ms; }
+
+/* ==========================================================================
+   Hero Section — Editorial Split + Interactive Sketchbook Canvas
+   ========================================================================== */
+
+.hero {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  padding-top: 7.5rem;
+  padding-bottom: 5rem;
+  position: relative;
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2.25rem;
+}
+
+.hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+  margin-top: 2.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--ink-hairline-strong);
+}
+
+.hero__stat-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-marginalia);
+}
+
+.hero__stat-value {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  color: var(--ink-primary);
+}
+
+.sketchpad-bezel {
+  position: relative;
+}
+
+.sketchpad__core {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.sketchpad__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.sketchpad__presets {
+  display: inline-flex;
+  gap: 0.35rem;
+  background: var(--paper-folio);
+  padding: 0.25rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--ink-hairline);
+}
+
+.preset-btn {
+  padding: 0.32rem 0.78rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  transition:
+    background-color var(--dur-fast) var(--ease-spring),
+    color var(--dur-fast) var(--ease-spring);
+}
+
+.preset-btn.is-active {
+  background: var(--paper-core);
+  color: var(--ink-primary);
+  box-shadow: 0 1px 4px rgba(35, 28, 23, 0.08);
+}
+
+.sketchpad__clear {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  padding: 0.32rem 0.7rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--ink-hairline-strong);
+  color: var(--ink-secondary);
+  transition: background-color var(--dur-fast) var(--ease-spring);
+}
+
+.sketchpad__clear:hover {
+  background: var(--paper-shell);
+  color: var(--ink-primary);
+}
+
+.sketchpad__canvas-wrap {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 18%, rgba(201, 147, 59, 0.07), transparent 55%),
+    linear-gradient(180deg, #FCF9F3 0%, #F7F1E3 100%);
+  border: 1px solid var(--ink-hairline);
+  aspect-ratio: 4 / 3.4;
+}
+
+.sketchpad__canvas-wrap canvas {
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.sketchpad__hint {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-marginalia);
+}
+
+/* ==========================================================================
+   Chapter 01 — Quick Start & Studio Architecture (Asymmetrical Bento)
+   ========================================================================== */
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.5rem;
+}
+
+.bento-span-7 { grid-column: span 7; }
+.bento-span-5 { grid-column: span 5; }
+.bento-span-4 { grid-column: span 4; }
+.bento-span-8 { grid-column: span 8; }
+
+.step-list {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.step-item {
+  display: grid;
+  grid-template-columns: 2.2rem 1fr;
+  gap: 0.85rem;
+  align-items: start;
+  padding-bottom: 1rem;
+  border-bottom: 1px dashed var(--ink-hairline-strong);
+}
+
+.step-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.step-num {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--pigment-vermilion-soft);
+  color: var(--pigment-vermilion);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-item strong {
+  display: block;
+  font-size: 0.98rem;
+  margin-bottom: 0.15rem;
+}
+
+.step-item p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+}
+
+.studio-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1.25rem;
+}
+
+.studio-pill {
+  padding: 0.38rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--paper-folio);
+  border: 1px solid var(--ink-hairline);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   Chapter 02 — Six 3D Tools Showcase
+   ========================================================================== */
+
+.tools-layout {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.tool-tabs {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+}
+
+.tool-tab {
+  text-align: left;
+  padding: 1rem 1.15rem;
+  border-radius: 16px;
+  background: rgba(251, 248, 241, 0.55);
+  border: 1px solid var(--ink-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  transition:
+    transform var(--dur-fast) var(--ease-spring),
+    background-color var(--dur-fast) var(--ease-spring),
+    border-color var(--dur-fast) var(--ease-spring),
+    box-shadow var(--dur-fast) var(--ease-spring);
+}
+
+.tool-tab:hover {
+  transform: translateX(4px);
+  background: var(--paper-core);
+}
+
+.tool-tab.is-active {
+  background: var(--paper-core);
+  border-color: var(--pigment-vermilion);
+  box-shadow: var(--shadow-paper);
+}
+
+.tool-tab__left {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.tool-tab__badge {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper-folio);
+  color: var(--ink-primary);
+  flex-shrink: 0;
+  transition:
+    background-color var(--dur-fast) var(--ease-spring),
+    color var(--dur-fast) var(--ease-spring);
+}
+
+.tool-tab.is-active .tool-tab__badge {
+  background: var(--pigment-vermilion);
+  color: var(--paper-core);
+}
+
+.tool-tab__title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  line-height: 1.1;
+}
+
+.tool-tab__sub {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+
+.tool-stage__canvas-wrap {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--ink-hairline);
+  background: #FAF5EA;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 1.35rem;
+  position: relative;
+}
+
+.tool-stage__canvas-wrap canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.tool-stage__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.tool-stage__name {
+  font-family: var(--font-display);
+  font-size: 2rem;
+}
+
+.tool-stage__desc {
+  color: var(--ink-secondary);
+  margin: 0 0 1.25rem;
+  font-size: 0.96rem;
+}
+
+.tool-stage__specs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--ink-hairline-strong);
+}
+
+.spec-chip {
+  background: var(--paper-folio);
+  border-radius: 12px;
+  padding: 0.65rem 0.85rem;
+}
+
+.spec-chip__label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-marginalia);
+  margin-bottom: 0.2rem;
+}
+
+.spec-chip__val {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+/* ==========================================================================
+   Chapter 03 — Stroke & Pen Feel Lab
+   ========================================================================== */
+
+.lab-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 1.75rem;
+  align-items: stretch;
+}
+
+.lab-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.control-group__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.control-group__val {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--pigment-vermilion);
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--paper-shell);
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--pigment-vermilion);
+  border: 2px solid var(--paper-core);
+  box-shadow: 0 2px 6px rgba(35, 28, 23, 0.22);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-spring);
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.35rem;
+  padding: 0.25rem;
+  border-radius: var(--radius-pill);
+  background: var(--paper-folio);
+  border: 1px solid var(--ink-hairline);
+}
+
+.segmented button {
+  padding: 0.42rem 0.75rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  transition:
+    background-color var(--dur-fast) var(--ease-spring),
+    color var(--dur-fast) var(--ease-spring);
+}
+
+.segmented button.is-active {
+  background: var(--paper-core);
+  color: var(--ink-primary);
+  box-shadow: 0 1px 4px rgba(35, 28, 23, 0.08);
+}
+
+.lab-canvas-wrap {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--ink-hairline);
+  background:
+    linear-gradient(90deg, rgba(35, 28, 23, 0.025) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(rgba(35, 28, 23, 0.025) 1px, transparent 1px) 0 0 / 28px 28px,
+    #FCF9F2;
+  min-height: 360px;
+  height: 100%;
+  position: relative;
+}
+
+.lab-canvas-wrap canvas {
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.methods-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.method-card {
+  background: var(--paper-core);
+  border: 1px solid var(--ink-hairline);
+  border-radius: 16px;
+  padding: 1.1rem;
+}
+
+.method-card__title {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  margin-bottom: 0.3rem;
+}
+
+.method-card p {
+  margin: 0;
+  font-size: 0.83rem;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   Chapter 04 — Specimen Sheet (Tips, Grain, Wet Mix & Color Jitter)
+   ========================================================================== */
+
+.specimen-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.specimen-card {
+  background: var(--paper-core);
+  border: 1px solid var(--ink-hairline);
+  border-radius: 18px;
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: transform var(--dur-med) var(--ease-spring);
+}
+
+.specimen-card:hover {
+  transform: translateY(-3px);
+}
+
+.specimen-card canvas {
+  width: 100%;
+  height: 110px;
+  border-radius: 10px;
+  background: #F6EFE0;
+  border: 1px solid var(--ink-hairline);
+}
+
+.specimen-card__title {
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+}
+
+.specimen-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+}
+
+.engine-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+/* ==========================================================================
+   Chapter 05 — Stencil Gizmo Sandbox & Surface Control
+   ========================================================================== */
+
+.stencil-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.stencil-stage {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--ink-hairline);
+  background: #F4ECDC;
+  aspect-ratio: 16 / 11;
+  position: relative;
+}
+
+.stencil-stage canvas {
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.stencil-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.chip-btn {
+  padding: 0.42rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: var(--paper-folio);
+  border: 1px solid var(--ink-hairline-strong);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  transition:
+    background-color var(--dur-fast) var(--ease-spring),
+    color var(--dur-fast) var(--ease-spring),
+    transform var(--dur-fast) var(--ease-press);
+}
+
+.chip-btn:hover {
+  background: var(--paper-shell);
+  color: var(--ink-primary);
+}
+
+.chip-btn.is-active {
+  background: var(--pigment-prussian);
+  color: var(--paper-core);
+  border-color: var(--pigment-prussian);
+}
+
+.chip-btn--vermilion {
+  background: var(--pigment-vermilion);
+  color: var(--paper-core);
+  border-color: var(--pigment-vermilion);
+}
+
+.chip-btn--vermilion:hover {
+  background: #B13F1B;
+  color: var(--paper-core);
+}
+
+/* ==========================================================================
+   Chapter 06 — Brush Library & Importers
+   ========================================================================== */
+
+.library-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.75rem;
+}
+
+.importer-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+.importer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: var(--paper-folio);
+  border: 1px solid var(--ink-hairline-strong);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+/* ==========================================================================
+   Chapter 07 — Studio Field Card (Shortcuts)
+   ========================================================================== */
+
+.shortcut-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.75rem;
+}
+
+.shortcuts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.9rem;
+}
+
+.shortcut-row {
+  background: var(--paper-core);
+  border: 1px solid var(--ink-hairline);
+  border-radius: 14px;
+  padding: 0.9rem 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.shortcut-row__action {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.shortcut-row__scope {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-marginalia);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.site-footer {
+  padding-block: 4rem;
+  border-top: 1px solid var(--ink-hairline);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.footer-brand img {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+}
+
+/* ==========================================================================
+   Responsive Collapse (< 1024px & < 768px)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .hero__grid,
+  .section-header--split,
+  .tools-layout,
+  .lab-grid,
+  .stencil-grid,
+  .library-split {
+    grid-template-columns: 1fr;
+  }
+
+  .methods-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .specimen-grid,
+  .engine-pillars,
+  .shortcuts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding-inline: 1rem;
+  }
+
+  .section {
+    padding-block: 4.5rem;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-burger {
+    display: inline-flex;
+  }
+
+  .bento-span-7,
+  .bento-span-5,
+  .bento-span-4,
+  .bento-span-8 {
+    grid-column: span 12;
+  }
+
+  .methods-strip,
+  .specimen-grid,
+  .engine-pillars,
+  .shortcuts-grid,
+  .tool-stage__specs {
+    grid-template-columns: 1fr;
+  }
+
+  .bezel__core {
+    padding: 1.25rem;
+  }
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .ink-underline path,
+  .btn-pill,
+  .bezel,
+  .tool-tab {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .ink-underline path {
+    stroke-dashoffset: 0;
+  }
+}

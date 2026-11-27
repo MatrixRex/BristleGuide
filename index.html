@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bristle — The Painter's Sketchbook Guide</title>
+    <meta
+      name="description"
+      content="An interactive painterly sketchbook guide to Bristle, the GPU-accelerated 3D texture paint brush engine for Blender 5.2+."
+    />
+    <link rel="icon" type="image/png" href="./logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./src/styles/tokens.css" />
+    <link rel="stylesheet" href="./src/styles/main.css" />
+  </head>
+  <body>
+    <!-- Fixed subtle cotton-paper grain overlay -->
+    <div class="paper-grain" aria-hidden="true"></div>
+
+    <!-- Floating Fluid-Island Navigation -->
+    <header class="nav-wrap">
+      <nav class="nav-island" aria-label="Primary chapters">
+        <a class="nav-brand" href="#top">
+          <img src="./logo.png" alt="Bristle mark" width="22" height="22" />
+          <span>Bristle</span>
+        </a>
+        <ul class="nav-links">
+          <li><a class="nav-link" href="#start">Start</a></li>
+          <li><a class="nav-link" href="#tools">Tools</a></li>
+          <li><a class="nav-link" href="#stroke-lab">Stroke Lab</a></li>
+          <li><a class="nav-link" href="#specimens">Brush Engine</a></li>
+          <li><a class="nav-link" href="#stencil">Stencil</a></li>
+          <li><a class="nav-link" href="#library">Library</a></li>
+          <li><a class="nav-link" href="#shortcuts">Shortcuts</a></li>
+        </ul>
+        <button
+          class="nav-burger"
+          type="button"
+          aria-label="Open chapter menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span></span>
+          <span></span>
+        </button>
+        <div class="nav-progress" id="nav-progress" aria-hidden="true"></div>
+      </nav>
+    </header>
+
+    <!-- Mobile Fullscreen Glass Overlay -->
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <ul class="mobile-drawer__list">
+        <li><a class="mobile-drawer__link" href="#start"><span>01</span>Getting Started</a></li>
+        <li><a class="mobile-drawer__link" href="#tools"><span>02</span>Six 3D Tools</a></li>
+        <li><a class="mobile-drawer__link" href="#stroke-lab"><span>03</span>Stroke &amp; Pen Feel</a></li>
+        <li><a class="mobile-drawer__link" href="#specimens"><span>04</span>Tips, Grain &amp; Wet Mix</a></li>
+        <li><a class="mobile-drawer__link" href="#stencil"><span>05</span>Stencil &amp; Surface</a></li>
+        <li><a class="mobile-drawer__link" href="#library"><span>06</span>Brush Library</a></li>
+        <li><a class="mobile-drawer__link" href="#shortcuts"><span>07</span>Field Shortcuts</a></li>
+      </ul>
+    </div>
+
+    <main id="top" class="page-shell">
+      <!-- =================================================================
+           HERO — Editorial Split + Live Sketchpad
+           ================================================================= -->
+      <section class="hero">
+        <div class="container hero__grid">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow__dot"></span>
+              <span>Blender 5.2+ &middot; GPU 3D Paint Engine</span>
+            </div>
+            <h1 class="display-title">
+              Paint in 3D,<br />
+              like ink on
+              <span class="ink-underline">
+                <em>paper</em>
+                <svg viewBox="0 0 220 22" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M4,15 Q68,4 134,13 T216,10" />
+                </svg>
+              </span>
+            </h1>
+            <p class="lead" style="margin-top: 1.5rem; max-width: 52ch;">
+              Bristle is a 3D texture paint brush engine for Blender. Stamps flow across UV seams
+              on the GPU, with Procreate-inspired stabilization, taper, wet mixing, and an
+              on-screen stencil gizmo — right inside Texture Paint mode.
+            </p>
+
+            <div class="hero__actions">
+              <a class="btn-pill btn-pill--primary" href="#tools">
+                <span>Explore the 6 Tools</span>
+                <span class="btn-pill__icon" aria-hidden="true">&#8599;</span>
+              </a>
+              <a class="btn-pill btn-pill--secondary" href="#stroke-lab">
+                <span>Try the Stroke Lab</span>
+                <span class="btn-pill__icon" aria-hidden="true">&#8594;</span>
+              </a>
+            </div>
+
+            <div class="hero__meta">
+              <div>
+                <span class="hero__stat-label">Six 3D Tools</span>
+                <span class="hero__stat-value">Paint &middot; Blur &middot; Smudge &middot; Clone &middot; Fill &middot; Mask</span>
+              </div>
+              <div>
+                <span class="hero__stat-label">Importers</span>
+                <span class="hero__stat-value">.brushset &amp; .abr</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bezel sketchpad-bezel">
+            <div class="bezel__core sketchpad__core">
+              <div class="sketchpad__bar">
+                <div class="sketchpad__presets" role="group" aria-label="Hero brush presets">
+                  <button class="preset-btn is-active" type="button" data-hero-preset="ink">Vermilion Ink</button>
+                  <button class="preset-btn" type="button" data-hero-preset="rake">Dry Rake</button>
+                  <button class="preset-btn" type="button" data-hero-preset="wet">Wet Mix</button>
+                </div>
+                <button class="sketchpad__clear" type="button" id="hero-clear">Clear sheet</button>
+              </div>
+              <div class="sketchpad__canvas-wrap">
+                <canvas id="hero-canvas" aria-label="Interactive sketchbook canvas"></canvas>
+              </div>
+              <div class="sketchpad__hint">
+                <span>Draw directly on the sheet &mdash; drag to paint</span>
+                <span>24+ blend modes &middot; UV-seam free</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           CHAPTER 01 — Getting Started & Bristle Studio
+           ================================================================= -->
+      <section id="start" class="section section--folio">
+        <div class="container">
+          <div class="section-header section-header--split reveal">
+            <div>
+              <div class="eyebrow">
+                <span class="eyebrow__dot"></span>
+                <span>Chapter 01 &middot; First Strokes</span>
+              </div>
+              <h2 class="section-title">Open Texture Paint, <em>pick a tool</em></h2>
+            </div>
+            <p class="marginalia">
+              Bristle lives alongside Blender's native Texture Paint tools, reads your active
+              Material slot or Single Image canvas, and stays compatible with layer add-ons like
+              Ucupaint and Paint System.
+            </p>
+          </div>
+
+          <div class="bento-grid">
+            <div class="bezel bento-span-7 reveal">
+              <div class="bezel__core">
+                <h3 style="font-size: 1.85rem; margin-bottom: 0.35rem;">Three steps to your first stroke</h3>
+                <p style="color: var(--ink-secondary); margin: 0;">
+                  No custom node trees or layer setups required. Start painting on any UV-unwrapped mesh.
+                </p>
+                <ol class="step-list">
+                  <li class="step-item">
+                    <span class="step-num">01</span>
+                    <div>
+                      <strong>Enter Texture Paint Mode</strong>
+                      <p>Select your mesh and switch to <em>Texture Paint</em>. Bristle's six tools sit right in the left toolbar next to Blender's native brushes.</p>
+                    </div>
+                  </li>
+                  <li class="step-item">
+                    <span class="step-num">02</span>
+                    <div>
+                      <strong>Target any image or slot</strong>
+                      <p>Use Blender's Tool Settings (Single Image or Material texture slots). Bristle honors each slot's UV Map node automatically.</p>
+                    </div>
+                  </li>
+                  <li class="step-item">
+                    <span class="step-num">03</span>
+                    <div>
+                      <strong>Right-click for Bristle Studio</strong>
+                      <p>Press <kbd>Right-Click</kbd> anywhere in the 3D Viewport to open the floating Bristle Studio menu, or use the Sidebar &rarr; Bristle panel.</p>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="bezel bento-span-5 reveal reveal-delay-1">
+              <div class="bezel__core">
+                <span class="spec-chip__label">Bristle Studio &middot; 11 Categories</span>
+                <h3 style="font-size: 1.85rem; margin-bottom: 0.6rem;">Every brush setting, organized</h3>
+                <p style="color: var(--ink-secondary); font-size: 0.92rem; margin: 0;">
+                  Right-clicking opens a clean, categorized studio modeled after Procreate's Brush
+                  Studio. Each tool shows only the pages that apply to it.
+                </p>
+                <div class="studio-pills">
+                  <span class="studio-pill">General</span>
+                  <span class="studio-pill">Stroke</span>
+                  <span class="studio-pill">Stabilization</span>
+                  <span class="studio-pill">Taper</span>
+                  <span class="studio-pill">Shape</span>
+                  <span class="studio-pill">Grain</span>
+                  <span class="studio-pill">Rendering</span>
+                  <span class="studio-pill">Wet Mix</span>
+                  <span class="studio-pill">Randomization</span>
+                  <span class="studio-pill">Dynamics</span>
+                  <span class="studio-pill">Library</span>
+                </div>
+                <p class="marginalia" style="margin-top: 1.35rem;">
+                  Tip: Pen eraser ends are detected automatically &mdash; flip your stylus to erase
+                  alpha in 3D Paint or unmask in 3D Mask.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           CHAPTER 02 — The Six 3D Tools
+           ================================================================= -->
+      <section id="tools" class="section">
+        <div class="container">
+          <div class="section-header reveal">
+            <div class="eyebrow">
+              <span class="eyebrow__dot eyebrow__dot--prussian"></span>
+              <span>Chapter 02 &middot; The Toolkit</span>
+            </div>
+            <h2 class="section-title">Six 3D tools that <em>ignore UV seams</em></h2>
+            <p class="lead">
+              Every Bristle tool evaluates in 3D surface space and composites in UV space on the GPU,
+              so strokes, blurs, smudges, and fills wrap cleanly across UV island borders.
+            </p>
+          </div>
+
+          <div class="tools-layout">
+            <div class="tool-tabs reveal" role="tablist" aria-label="Bristle 3D tools">
+              <button class="tool-tab is-active" type="button" role="tab" aria-selected="true" data-tool="paint">
+                <span class="tool-tab__left">
+                  <span class="tool-tab__badge" aria-hidden="true">01</span>
+                  <span>
+                    <span class="tool-tab__title">3D Paint</span>
+                    <span class="tool-tab__sub">GPU stamps, wet mix &amp; blend modes</span>
+                  </span>
+                </span>
+                <kbd>LMB</kbd>
+              </button>
+
+              <button class="tool-tab" type="button" role="tab" aria-selected="false" data-tool="blur">
+                <span class="tool-tab__left">
+                  <span class="tool-tab__badge" aria-hidden="true">02</span>
+                  <span>
+                    <span class="tool-tab__title">3D Blur</span>
+                    <span class="tool-tab__sub">Texel-space soften across seams</span>
+                  </span>
+                </span>
+                <kbd>0.5&ndash;32 px</kbd>
+              </button>
+
+              <button class="tool-tab" type="button" role="tab" aria-selected="false" data-tool="smudge">
+                <span class="tool-tab__left">
+                  <span class="tool-tab__badge" aria-hidden="true">03</span>
+                  <span>
+                    <span class="tool-tab__title">3D Smudge</span>
+                    <span class="tool-tab__sub">Carry &amp; Swirl pigment along curves</span>
+                  </span>
+                </span>
+                <kbd>Swirl</kbd>
+              </button>
+
+              <button class="tool-tab" type="button" role="tab" aria-selected="false" data-tool="clone">
+                <span class="tool-tab__left">
+                  <span class="tool-tab__badge" aria-hidden="true">04</span>
+                  <span>
+                    <span class="tool-tab__title">3D Clone</span>
+                    <span class="tool-tab__sub">Normal-aligned surface copying</span>
+                  </span>
+                </span>
+                <kbd>Ctrl+Click</kbd>
+              </button>
+
+              <button class="tool-tab" type="button" role="tab" aria-selected="false" data-tool="fill">
+                <span class="tool-tab__left">
+                  <span class="tool-tab__badge" aria-hidden="true">05</span>
+                  <span>
+                    <span class="tool-tab__title">3D Fill</span>
+                    <span class="tool-tab__sub">OKLab region fill &amp; 3D gradients</span>
+                  </span>
+                </span>
+                <kbd>6 regions</kbd>
+              </button>
+
+              <button class="tool-tab" type="button" role="tab" aria-selected="false" data-tool="mask">
+                <span class="tool-tab__left">
+                  <span class="tool-tab__badge" aria-hidden="true">06</span>
+                  <span>
+                    <span class="tool-tab__title">3D Mask</span>
+                    <span class="tool-tab__sub">Non-destructive paint protection</span>
+                  </span>
+                </span>
+                <kbd>Ctrl+I</kbd>
+              </button>
+            </div>
+
+            <div class="bezel reveal reveal-delay-1">
+              <div class="bezel__core">
+                <div class="tool-stage__canvas-wrap">
+                  <canvas id="tool-stage-canvas" aria-label="Animated tool demonstration"></canvas>
+                </div>
+                <div class="tool-stage__head">
+                  <h3 class="tool-stage__name" id="tool-stage-name">3D Paint</h3>
+                  <span class="marginalia" id="tool-stage-tag">Core Brush Engine</span>
+                </div>
+                <p class="tool-stage__desc" id="tool-stage-desc"></p>
+                <div class="tool-stage__specs" id="tool-stage-specs"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           CHAPTER 03 — Stroke & Pen Feel Lab
+           ================================================================= -->
+      <section id="stroke-lab" class="section section--folio">
+        <div class="container">
+          <div class="section-header section-header--split reveal">
+            <div>
+              <div class="eyebrow">
+                <span class="eyebrow__dot eyebrow__dot--ochre"></span>
+                <span>Chapter 03 &middot; Pen Flow</span>
+              </div>
+              <h2 class="section-title">StreamLine, Taper &amp; <em>Airbrush</em></h2>
+            </div>
+            <p class="marginalia">
+              Tune the sliders below and draw on the grid. Watch the StreamLine leash circle pull
+              the brush behind your pointer, then release to see end-taper replay in action.
+            </p>
+          </div>
+
+          <div class="lab-grid">
+            <div class="bezel reveal">
+              <div class="bezel__core lab-controls">
+                <div class="control-group">
+                  <span class="control-group__top">
+                    <span>Emission</span>
+                    <span class="control-group__val" id="lab-emission-label">Distance</span>
+                  </span>
+                  <div class="segmented" role="group" aria-label="Emission mode">
+                    <button type="button" class="is-active" data-emission="DISTANCE">Distance</button>
+                    <button type="button" data-emission="AIRBRUSH">Airbrush</button>
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <label class="control-group__top" for="lab-streamline">
+                    <span>StreamLine (Leash)</span>
+                    <span class="control-group__val" id="lab-streamline-val">35%</span>
+                  </label>
+                  <input id="lab-streamline" type="range" min="0" max="100" value="35" />
+                </div>
+
+                <div class="control-group">
+                  <label class="control-group__top" for="lab-taper">
+                    <span>Start &amp; End Taper</span>
+                    <span class="control-group__val" id="lab-taper-val">45%</span>
+                  </label>
+                  <input id="lab-taper" type="range" min="0" max="100" value="45" />
+                </div>
+
+                <div class="control-group">
+                  <label class="control-group__top" for="lab-spacing">
+                    <span>Spacing</span>
+                    <span class="control-group__val" id="lab-spacing-val">12%</span>
+                  </label>
+                  <input id="lab-spacing" type="range" min="4" max="85" value="12" />
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 0.5rem;">
+                  <span class="marginalia">Hold still in Airbrush mode to spray</span>
+                  <button class="sketchpad__clear" type="button" id="lab-clear">Clear</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="bezel reveal reveal-delay-1">
+              <div class="bezel__core" style="padding: 1rem;">
+                <div class="lab-canvas-wrap">
+                  <canvas id="stroke-lab-canvas" aria-label="Interactive stroke lab canvas"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="methods-strip reveal">
+            <div class="method-card">
+              <h3 class="method-card__title">Freehand</h3>
+              <p>Continuous stamps along your gesture. Works with both Distance and Airbrush emission.</p>
+            </div>
+            <div class="method-card">
+              <h3 class="method-card__title">Line</h3>
+              <p>Drag a straight line with live preview. Hold <kbd>Shift</kbd> to snap in 15&deg; increments.</p>
+            </div>
+            <div class="method-card">
+              <h3 class="method-card__title">Curve</h3>
+              <p>Click control points directly on the 3D surface; <kbd>Enter</kbd> or double-click paints.</p>
+            </div>
+            <div class="method-card">
+              <h3 class="method-card__title">Anchored</h3>
+              <p>Press to set the center, drag outward to size and angle a single stamp on release.</p>
+            </div>
+            <div class="method-card">
+              <h3 class="method-card__title">Drag Dot</h3>
+              <p>Slide one stamp smoothly across the mesh while held; commits on mouse release.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           CHAPTER 04 — Specimen Sheet: Tips, Grain, Wet Mix & Rendering
+           ================================================================= -->
+      <section id="specimens" class="section">
+        <div class="container">
+          <div class="section-header reveal">
+            <div class="eyebrow">
+              <span class="eyebrow__dot eyebrow__dot--sage"></span>
+              <span>Chapter 04 &middot; Brush Specimen Sheet</span>
+            </div>
+            <h2 class="section-title">Tips, grain, <em>wet pigment</em> &amp; rendering</h2>
+            <p class="lead">
+              Combine six procedural or image tip shapes with triplanar surface grain, OKLCH color
+              jitter, and wet pigment pickup.
+            </p>
+          </div>
+
+          <div class="specimen-grid reveal">
+            <article class="specimen-card">
+              <canvas data-specimen="round" aria-label="Round tip specimen"></canvas>
+              <h3 class="specimen-card__title">Round</h3>
+              <p>Classic sphere stamp with Hardness, Aspect flatten, and custom Falloff curves.</p>
+            </article>
+            <article class="specimen-card">
+              <canvas data-specimen="flat" aria-label="Flat Chisel tip specimen"></canvas>
+              <h3 class="specimen-card__title">Flat / Chisel</h3>
+              <p>Calligraphic chisel with Aspect, Corner Roundness, and bristle tooth streaks.</p>
+            </article>
+            <article class="specimen-card">
+              <canvas data-specimen="polygon" aria-label="Polygon tip specimen"></canvas>
+              <h3 class="specimen-card__title">Polygon</h3>
+              <p>3&ndash;12 sided geometric stamp with configurable corner roundness and surface tooth.</p>
+            </article>
+            <article class="specimen-card">
+              <canvas data-specimen="rake" aria-label="Rake tip specimen"></canvas>
+              <h3 class="specimen-card__title">Rake</h3>
+              <p>Multi-strand bristles (Hair, Comb, or Dry Bristle). Auto-sets Spacing to 0.02.</p>
+            </article>
+            <article class="specimen-card">
+              <canvas data-specimen="sponge" aria-label="Sponge tip specimen"></canvas>
+              <h3 class="specimen-card__title">Sponge</h3>
+              <p>Organic porous dab with Pore Size, Density, and Roughness for stippling and skin.</p>
+            </article>
+            <article class="specimen-card">
+              <canvas data-specimen="image" aria-label="Image tip specimen"></canvas>
+              <h3 class="specimen-card__title">Image Tip</h3>
+              <p>Any greyscale image or imported <kbd>.abr</kbd> / <kbd>.brushset</kbd> stamp, invertible.</p>
+            </article>
+          </div>
+
+          <div class="engine-pillars">
+            <div class="bezel reveal">
+              <div class="bezel__core">
+                <span class="spec-chip__label">Grain &middot; Fixed vs Moving</span>
+                <h3 style="font-size: 1.65rem; margin-bottom: 0.5rem;">Paper &amp; Canvas Tooth</h3>
+                <p style="color: var(--ink-secondary); font-size: 0.9rem; margin: 0 0 0.85rem;">
+                  Choose <strong>Paper</strong>, <strong>Canvas</strong>, <strong>Noise</strong>, or an
+                  <strong>Image</strong>. <em>Fixed</em> projects in 3D object space across UV seams;
+                  <em>Moving</em> travels with each stamp.
+                </p>
+                <span class="marginalia">Radius Units: View (px) &middot; Object (3D) &middot; Texture (texels)</span>
+              </div>
+            </div>
+
+            <div class="bezel reveal reveal-delay-1">
+              <div class="bezel__core">
+                <span class="spec-chip__label">Wet Mix &amp; OKLCH Jitter</span>
+                <h3 style="font-size: 1.65rem; margin-bottom: 0.5rem;">Living Pigment</h3>
+                <p style="color: var(--ink-secondary); font-size: 0.9rem; margin: 0 0 0.85rem;">
+                  <strong>Wet Mix</strong> blends surface paint into the brush with <em>Pick Up</em>,
+                  <em>Charge</em>, and <em>Dilution</em>. <strong>OKLCH Color Jitter</strong> varies
+                  hue without shifting perceived brightness.
+                </p>
+                <span class="marginalia">Per-stamp or Per-stroke color variation</span>
+              </div>
+            </div>
+
+            <div class="bezel reveal reveal-delay-2">
+              <div class="bezel__core">
+                <span class="spec-chip__label">Rendering &amp; Accumulation</span>
+                <h3 style="font-size: 1.65rem; margin-bottom: 0.5rem;">Flow, Strength &amp; Dither</h3>
+                <p style="color: var(--ink-secondary); font-size: 0.9rem; margin: 0 0 0.85rem;">
+                  24+ blend modes (including Pin, Vivid, Linear Light, Value), Stamp Blending
+                  (<em>Normal</em>, <em>Lighten/Max</em>, <em>Add</em>), and 8-bit <strong>Dither</strong>
+                  to prevent gradient banding.
+                </p>
+                <span class="marginalia">Accumulate toggle controls per-pass opacity cap</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           CHAPTER 05 — Stencil Gizmo & Surface Control
+           ================================================================= -->
+      <section id="stencil" class="section section--folio">
+        <div class="container">
+          <div class="section-header section-header--split reveal">
+            <div>
+              <div class="eyebrow">
+                <span class="eyebrow__dot"></span>
+                <span>Chapter 05 &middot; Precision &amp; Stencil</span>
+              </div>
+              <h2 class="section-title">On-screen <em>Stencil Gizmo</em> &amp; Surface Locks</h2>
+            </div>
+            <p class="marginalia">
+              Drag the stencil center to move, a corner to scale, or the top knob to rotate.
+              Click <strong>Stamp</strong> to project the entire stencil onto the form at once.
+            </p>
+          </div>
+
+          <div class="stencil-grid">
+            <div class="bezel reveal">
+              <div class="bezel__core" style="padding: 1rem;">
+                <div class="stencil-stage">
+                  <canvas id="stencil-canvas" aria-label="Interactive stencil gizmo sandbox"></canvas>
+                </div>
+                <div class="stencil-toolbar">
+                  <button class="chip-btn is-active" type="button" id="stencil-mode-btn">Mode: Mask</button>
+                  <button class="chip-btn" type="button" id="stencil-flip-h">Flip H</button>
+                  <button class="chip-btn" type="button" id="stencil-flip-v">Flip V</button>
+                  <button class="chip-btn" type="button" id="stencil-invert">Invert</button>
+                  <button class="chip-btn chip-btn--vermilion" type="button" id="stencil-stamp">Stamp Now</button>
+                  <button class="chip-btn" type="button" id="stencil-reset">Reset</button>
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+              <div class="bezel reveal reveal-delay-1">
+                <div class="bezel__core">
+                  <span class="spec-chip__label">Stencil Controls</span>
+                  <h3 style="font-size: 1.65rem; margin-bottom: 0.5rem;">Mask, Color &amp; Stamp</h3>
+                  <p style="color: var(--ink-secondary); font-size: 0.9rem; margin: 0;">
+                    In <strong>Mask</strong> mode, brightness lets your brush color through. In
+                    <strong>Color</strong> mode, 3D Paint and 3D Fill paint the stencil's own colors.
+                    Shortcuts: <kbd>Alt+RMB</kbd> move, <kbd>+Shift</kbd> scale, <kbd>+Ctrl</kbd> rotate.
+                  </p>
+                </div>
+              </div>
+
+              <div class="bezel reveal reveal-delay-2">
+                <div class="bezel__core">
+                  <span class="spec-chip__label">Surface &amp; Symmetry</span>
+                  <h3 style="font-size: 1.65rem; margin-bottom: 0.5rem;">Keep paint where it belongs</h3>
+                  <p style="color: var(--ink-secondary); font-size: 0.9rem; margin: 0;">
+                    <strong>Connected Surface Only</strong> prevents paint from leaking across narrow
+                    gaps like lips, fingers, or cloth folds. Pair with <strong>Backface Culling</strong>,
+                    <strong>Face Selection Masking</strong>, <strong>X/Y/Z Mirror</strong>, and
+                    <strong>Radial Symmetry</strong> (2&ndash;64 copies).
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           CHAPTER 06 — Brush Library & Importers
+           ================================================================= -->
+      <section id="library" class="section">
+        <div class="container">
+          <div class="section-header reveal">
+            <div class="eyebrow">
+              <span class="eyebrow__dot eyebrow__dot--prussian"></span>
+              <span>Chapter 06 &middot; Asset Shelf &amp; Importers</span>
+            </div>
+            <h2 class="section-title">Bring your <em>Procreate &amp; Photoshop</em> brushes</h2>
+            <p class="lead">
+              Bristle brushes are native Blender Brush Assets. Selecting one automatically switches
+              to its matching Bristle tool; picking a native brush switches back seamlessly.
+            </p>
+          </div>
+
+          <div class="library-split">
+            <div class="bezel reveal">
+              <div class="bezel__core">
+                <span class="spec-chip__label">Asset Shelf Integration</span>
+                <h3 style="font-size: 1.75rem; margin-bottom: 0.6rem;">One Shelf, Auto-Badged</h3>
+                <p style="color: var(--ink-secondary); font-size: 0.92rem; margin: 0;">
+                  Every saved brush renders a live sample stroke thumbnail with a tool icon badge in
+                  the corner. Create, duplicate, rename, move between sets, or click
+                  <strong>Reset Brush</strong> whenever a modified brush drifts from its saved state.
+                </p>
+                <p class="marginalia" style="margin-top: 1.15rem;">
+                  Includes Blender Colour Palettes and an automatic 32-swatch Colour Picker History
+                  saved with your .blend file.
+                </p>
+              </div>
+            </div>
+
+            <div class="bezel reveal reveal-delay-1">
+              <div class="bezel__core">
+                <span class="spec-chip__label">Direct Importers</span>
+                <h3 style="font-size: 1.75rem; margin-bottom: 0.6rem;">Import with a clear report</h3>
+                <p style="color: var(--ink-secondary); font-size: 0.92rem; margin: 0;">
+                  Import entire brush packs directly into your Bristle library. After import, Bristle
+                  reports every mapped tip, dynamics curve, jitter, and any unsupported setting.
+                </p>
+                <div class="importer-badges">
+                  <span class="importer-badge">Procreate .brushset</span>
+                  <span class="importer-badge">Procreate .brush</span>
+                  <span class="importer-badge">Photoshop .abr (v6/7/10+)</span>
+                  <span class="importer-badge">PNG Tip / Grain</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           CHAPTER 07 — Studio Field Card (Shortcuts)
+           ================================================================= -->
+      <section id="shortcuts" class="section section--folio">
+        <div class="container">
+          <div class="section-header section-header--split reveal">
+            <div>
+              <div class="eyebrow">
+                <span class="eyebrow__dot eyebrow__dot--ochre"></span>
+                <span>Chapter 07 &middot; Field Card</span>
+              </div>
+              <h2 class="section-title">Essential <em>shortcuts</em></h2>
+            </div>
+            <p class="marginalia">
+              Filter by tool or workflow. Bristle follows Blender's Texture Paint conventions so your
+              muscle memory carries straight over.
+            </p>
+          </div>
+
+          <div class="shortcut-filters reveal" id="shortcut-filters" role="group" aria-label="Filter shortcuts"></div>
+          <div class="shortcuts-grid reveal" id="shortcuts-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <img src="./logo.png" alt="Bristle logo" width="30" height="30" />
+          <div>
+            <strong style="font-family: var(--font-display); font-size: 1.35rem; font-weight: 400;">Bristle</strong>
+            <span class="marginalia" style="display: block;">3D Texture Paint Brush Engine for Blender 5.2+</span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 1rem;">
+          <a class="btn-pill btn-pill--secondary" href="#top">
+            <span>Back to top</span>
+            <span class="btn-pill__icon" aria-hidden="true">&#8593;</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./src/scripts/main.js"></script>
+  </body>
+</html>
