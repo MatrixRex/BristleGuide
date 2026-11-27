@@ -19,10 +19,10 @@ html {
 
 body {
   margin: 0;
-  background-color: #F4EDE0;
+  background-color: #F2EADF;
   background-image: url('../assets/paper.jpg');
   background-repeat: repeat;
-  background-size: 560px auto;
+  background-size: 380px 380px;
   color: var(--ink-primary);
   line-height: 1.65;
   overflow-x: hidden;
@@ -122,7 +122,7 @@ h3 {
 }
 
 .spread--wash {
-  background-color: rgba(224, 211, 188, 0.28);
+  background-color: rgba(212, 196, 170, 0.22);
 }
 
 .spread__asymmetric {
@@ -198,6 +198,7 @@ h3 {
   overflow: hidden;
   border: 1px solid rgba(30, 24, 20, 0.10);
   background: rgba(251, 248, 241, 0.55);
+  box-shadow: 0 18px 44px -18px rgba(30, 24, 20, 0.16);
   aspect-ratio: 16 / 10;
   position: relative;
 }
@@ -484,7 +485,7 @@ h3 {
   position: relative;
   z-index: 2;
   width: 100%;
-  padding-bottom: clamp(2rem, 5vh, 3.75rem);
+  padding-bottom: clamp(4.5rem, 11vh, 7.5rem);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;

@@ -1,8 +1,7 @@
 /**
  * Media Slots Configuration for Bristle Guide
  *
- * Drop real Blender 3D captures (.mp4, .webm, .png, .webp) into `public/media/`
- * and set `src: './media/your-file.mp4'` below.
+ * Swap any `src` below to your own `.mp4` or `.webm` capture in `public/media/`.
  */
 
 export const MEDIA_SLOTS = {
@@ -12,55 +11,54 @@ export const MEDIA_SLOTS = {
     alt: 'Sculpted matte ceramic vessel painted with expressive vermilion, ochre, and Prussian-blue brushstrokes',
   },
   'tool-paint': {
-    src: null,
-    type: 'video',
-    alt: '3D Paint tool painting across UV seams',
+    src: './media/tool-paint.jpg',
+    type: 'image',
+    alt: 'Matte ivory-clay sphere painted with a bold burnt-vermilion brushstroke across its surface',
   },
   'tool-blur': {
-    src: null,
-    type: 'video',
-    alt: '3D Blur tool softening texture across UV seams',
+    src: './media/tool-blur.jpg',
+    type: 'image',
+    alt: 'Sculpted ceramic cylinder with Prussian-blue and ochre bands softened into a smooth blur',
   },
   'tool-smudge': {
-    src: null,
-    type: 'video',
-    alt: '3D Smudge tool dragging and swirling pigment',
+    src: './media/tool-smudge.jpg',
+    type: 'image',
+    alt: 'Curved matte clay sculpture with swirled Prussian-blue and yellow-ochre impasto pigment',
   },
   'tool-clone': {
-    src: null,
-    type: 'video',
-    alt: '3D Clone tool copying surface detail along normal',
+    src: './media/tool-clone.jpg',
+    type: 'image',
+    alt: 'Two sculpted clay forms with an identical ochre-and-vermilion motif cloned across them',
   },
   'tool-fill': {
-    src: null,
-    type: 'video',
-    alt: '3D Fill tool flooding OKLab regions and 3D gradients',
+    src: './media/tool-fill.jpg',
+    type: 'image',
+    alt: 'Sculptural ceramic arch glazed in a smooth vermilion-to-ochre-to-Prussian gradient',
   },
   'tool-mask': {
-    src: null,
-    type: 'video',
-    alt: '3D Mask tool painting non-destructive protection',
+    src: './media/tool-mask.jpg',
+    type: 'image',
+    alt: 'Matte clay vessel with a crisp masked edge keeping half pristine ivory clay',
   },
   'stroke-flow': {
-    src: null,
-    type: 'video',
-    alt: 'StreamLine leash circle, start/end taper, and Airbrush emission',
+    src: './media/stroke-flow.jpg',
+    type: 'image',
+    alt: 'Smooth sculpted clay wave slab with a tapering vermilion calligraphic brushstroke',
   },
   'wet-mix': {
     src: null,
-    type: 'video',
-    alt: 'Wet Mix pigment pickup, triplanar grain, and OKLCH color jitter',
+    type: 'image',
+    alt: 'Macro view of wet vermilion, ochre, and Prussian-blue pigment blending over clay tooth',
   },
   'stencil-gizmo': {
     src: null,
-    type: 'video',
-    alt: 'On-screen Stencil transform gizmo and Stamp projection in Blender',
+    type: 'image',
+    alt: 'Matte ivory ceramic vessel with a crisp geometric botanical motif stenciled across its curve',
   },
 };
 
 /**
- * Renders a media slot into `container` — either a real <video>/<img> when `src`
- * is set, or leaves the inline fallback SVG intact.
+ * Renders a media slot into `container` — either a real <video> or <img>.
  */
 export function renderMediaSlot(container, slotKey) {
   const slot = MEDIA_SLOTS[slotKey];
@@ -74,7 +72,7 @@ export function renderMediaSlot(container, slotKey) {
     `;
   } else {
     container.innerHTML = `
-      <img class="media-plate__media" src="${slot.src}" alt="${slot.alt}" />
+      <img class="media-plate__media" src="${slot.src}" alt="${slot.alt}" loading="lazy" />
     `;
   }
 }
