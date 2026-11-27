@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bristle — Visual Field Guide</title>
+    <title>Bristle — Visual Guide</title>
     <meta
       name="description"
-      content="A visual art-book guide to Bristle, the GPU-accelerated 3D texture paint brush engine for Blender 5.2+."
+      content="A visual guide to Bristle, the GPU-accelerated 3D texture paint brush engine for Blender 5.2+."
     />
     <link rel="icon" type="image/png" href="./logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,8 +19,6 @@
     <link rel="stylesheet" href="./src/styles/main.css" />
   </head>
   <body>
-    <div class="paper-grain" aria-hidden="true"></div>
-
     <!-- Floating Minimal Island Nav -->
     <header class="nav-wrap">
       <nav class="nav-island" aria-label="Chapters">
@@ -53,89 +51,58 @@
     <!-- Mobile Fullscreen Glass Overlay -->
     <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
       <ul class="mobile-drawer__list">
-        <li><a class="mobile-drawer__link" href="#tools"><span>01–06</span>The Six 3D Tools</a></li>
-        <li><a class="mobile-drawer__link" href="#pen-flow"><span>07</span>Pen Flow &amp; Taper</a></li>
-        <li><a class="mobile-drawer__link" href="#engine"><span>08</span>Tips, Grain &amp; Wet Mix</a></li>
-        <li><a class="mobile-drawer__link" href="#stencil"><span>09</span>Stencil &amp; Surface</a></li>
-        <li><a class="mobile-drawer__link" href="#library"><span>10</span>Library &amp; Studio</a></li>
-        <li><a class="mobile-drawer__link" href="#keys"><span>11</span>Keymap Ledger</a></li>
+        <li><a class="mobile-drawer__link" href="#tools"><span>01</span>Six 3D Tools</a></li>
+        <li><a class="mobile-drawer__link" href="#pen-flow"><span>02</span>Pen Flow &amp; Taper</a></li>
+        <li><a class="mobile-drawer__link" href="#engine"><span>03</span>Tips, Grain &amp; Wet Mix</a></li>
+        <li><a class="mobile-drawer__link" href="#stencil"><span>04</span>Stencil &amp; Surface</a></li>
+        <li><a class="mobile-drawer__link" href="#library"><span>05</span>Library &amp; Studio</a></li>
+        <li><a class="mobile-drawer__link" href="#keys"><span>06</span>Shortcuts</a></li>
       </ul>
     </div>
 
     <main id="top">
       <!-- =================================================================
-           ATF — Full-Frame Visual Opening
+           ATF — Full-Screen Edge-to-Edge Visual Opening
            ================================================================= -->
       <section class="atf">
-        <div class="container">
-          <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.75rem;">
-            <span class="marginalia">Bristle &mdash; Visual Field Guide for Blender 5.2+</span>
-            <span class="marginalia">Texture Paint Mode &middot; GPU Brush Engine</span>
-          </div>
+        <div class="atf__backdrop" data-media-slot="hero">
+          <img
+            class="media-plate__media"
+            src="./media/hero-cover.jpg"
+            alt="Sculpted 3D form painted with expressive vermilion, ochre, and Prussian-blue brushstrokes"
+          />
+        </div>
+        <div class="atf__scrim" aria-hidden="true"></div>
 
-          <div class="atf__stage">
-            <div class="plate-mat">
-              <div class="plate-frame plate-frame--hero" data-media-slot="hero">
-                <svg class="plate-svg" viewBox="0 0 1280 720" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <defs>
-                    <radialGradient id="atf-sphere" cx="42%" cy="34%" r="62%">
-                      <stop offset="0%" stop-color="#FBF6EC"/>
-                      <stop offset="65%" stop-color="#EADCC4"/>
-                      <stop offset="100%" stop-color="#D4C0A1"/>
-                    </radialGradient>
-                  </defs>
-                  <circle cx="640" cy="360" r="268" fill="url(#atf-sphere)" stroke="#1E1814" stroke-opacity="0.16" stroke-width="1.5"/>
-                  <ellipse cx="640" cy="360" rx="268" ry="82" transform="rotate(-8 640 360)" stroke="#1E1814" stroke-opacity="0.08" stroke-dasharray="5 7"/>
-                  <path d="M640 92 C690 220 690 500 640 628" stroke="#C84B24" stroke-opacity="0.4" stroke-width="1.75" stroke-dasharray="7 6"/>
-                  <path class="svg-stroke-draw" d="M402 418 C498 258 632 276 706 364 C762 430 826 402 886 306" stroke="#C84B24" stroke-width="46" stroke-linecap="round" stroke-opacity="0.9"/>
-                  <path class="svg-stroke-draw" d="M446 462 C540 374 624 384 686 432" stroke="#1F3B4D" stroke-width="20" stroke-linecap="round" stroke-opacity="0.72"/>
-                  <circle class="svg-float" cx="886" cy="306" r="42" stroke="#1E1814" stroke-width="1.75" fill="rgba(200,75,36,0.08)"/>
-                  <circle class="svg-float" cx="886" cy="306" r="4" fill="#1E1814"/>
-                  <text x="536" y="684" class="plate-svg__mono">PLATE 00 &middot; 3D SPHERE BRUSH ACROSS UV SEAMS</text>
-                </svg>
-              </div>
-            </div>
-          </div>
-
-          <div class="atf__bottom">
-            <h1 class="atf__title">
-              Paint in 3D,<br />
-              across <em>every seam.</em>
-            </h1>
-            <a class="atf__scroll" href="#tools">
-              <span>Scroll the six tools</span>
-              <span aria-hidden="true">&darr;</span>
-            </a>
-          </div>
+        <div class="container atf__content">
+          <h1 class="atf__title">
+            Paint in 3D,<br />
+            across <em>every seam.</em>
+          </h1>
+          <a class="atf__scroll" href="#tools">
+            <span>Explore the tools</span>
+            <span aria-hidden="true">&darr;</span>
+          </a>
         </div>
       </section>
 
       <!-- =================================================================
-           01 — 3D PAINT (Asymmetric: 65% Media Left / 35% Notes Right)
+           3D PAINT
            ================================================================= -->
-      <section id="tools" class="spread spread--folio">
+      <section id="tools" class="spread spread--wash">
         <div class="container spread__asymmetric reveal">
-          <div>
-            <div class="plate-mat">
-              <div class="plate-frame" data-media-slot="tool-paint">
-                <svg class="plate-svg" viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <circle cx="400" cy="250" r="184" fill="#EFE6D5" stroke="#1E1814" stroke-opacity="0.16" stroke-width="1.5"/>
-                  <path d="M400 66 C432 160 432 340 400 434" stroke="#C84B24" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="6 5"/>
-                  <path class="svg-stroke-draw" d="M248 282 C312 198 386 206 426 254 C462 296 516 282 552 224" stroke="#C84B24" stroke-width="34" stroke-linecap="round" stroke-opacity="0.88"/>
-                  <circle class="svg-float" cx="552" cy="224" r="30" stroke="#1E1814" stroke-width="1.5" fill="rgba(200,75,36,0.08)"/>
-                  <text x="242" y="118" class="plate-svg__mono">UV ISLAND A</text>
-                  <text x="466" y="118" class="plate-svg__mono">UV ISLAND B</text>
-                </svg>
-              </div>
-            </div>
-            <div class="plate-caption">
-              <span>3D Paint &middot; GPU stamps &amp; blend modes</span>
-              <span>Plate 01</span>
-            </div>
+          <div class="media-frame" data-media-slot="tool-paint">
+            <svg class="plate-svg" viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="400" cy="250" r="184" fill="#EFE6D5" stroke="#1E1814" stroke-opacity="0.16" stroke-width="1.5"/>
+              <path d="M400 66 C432 160 432 340 400 434" stroke="#C84B24" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="6 5"/>
+              <path class="svg-stroke-draw" d="M248 282 C312 198 386 206 426 254 C462 296 516 282 552 224" stroke="#C84B24" stroke-width="34" stroke-linecap="round" stroke-opacity="0.88"/>
+              <circle class="svg-float" cx="552" cy="224" r="30" stroke="#1E1814" stroke-width="1.5" fill="rgba(200,75,36,0.08)"/>
+              <text x="242" y="118" class="plate-svg__mono">UV ISLAND A</text>
+              <text x="466" y="118" class="plate-svg__mono">UV ISLAND B</text>
+            </svg>
           </div>
 
           <div>
-            <span class="chapter-num">01 &middot; Tool</span>
             <h2 class="chapter-title">3D <em>Paint</em></h2>
             <p class="prose">
               Stamps evaluate in 3D surface space and composite in UV space on the GPU, wrapping
@@ -166,56 +133,46 @@
       </section>
 
       <!-- =================================================================
-           02 — 3D BLUR (Full-Width Cinema Band)
+           3D BLUR
            ================================================================= -->
       <section class="spread">
         <div class="container reveal">
           <div class="spread__cinema-head">
-            <div>
-              <span class="chapter-num">02 &middot; Tool</span>
-              <h2 class="chapter-title">3D <em>Blur</em></h2>
-            </div>
+            <h2 class="chapter-title">3D <em>Blur</em></h2>
             <p class="prose">
               Softens texture detail in texel space (<strong>0.5–32.0 px</strong>) and carries the
               filter kernel across UV seams so edges never stall at island borders.
             </p>
           </div>
 
-          <div class="plate-mat">
-            <div class="plate-frame plate-frame--cinema" data-media-slot="tool-blur">
-              <svg class="plate-svg" viewBox="0 0 1280 720" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <defs>
-                  <radialGradient id="b2-soft" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#F2E9D8" stop-opacity="0.96"/>
-                    <stop offset="65%" stop-color="#F2E9D8" stop-opacity="0.5"/>
-                    <stop offset="100%" stop-color="#F2E9D8" stop-opacity="0"/>
-                  </radialGradient>
-                </defs>
-                <circle cx="640" cy="360" r="250" fill="#EFE6D5" stroke="#1E1814" stroke-opacity="0.16" stroke-width="1.5"/>
-                <rect x="430" y="250" width="420" height="28" rx="14" fill="#1F3B4D" fill-opacity="0.22"/>
-                <rect x="410" y="310" width="460" height="32" rx="16" fill="#C84B24" fill-opacity="0.25"/>
-                <rect x="410" y="378" width="460" height="32" rx="16" fill="#1F3B4D" fill-opacity="0.22"/>
-                <rect x="440" y="442" width="400" height="28" rx="14" fill="#C9933B" fill-opacity="0.25"/>
-                <path d="M640 110 V610" stroke="#C84B24" stroke-opacity="0.42" stroke-width="1.5" stroke-dasharray="7 6"/>
-                <circle class="svg-pulse" cx="640" cy="360" r="120" fill="url(#b2-soft)"/>
-                <circle class="svg-float" cx="640" cy="360" r="80" stroke="#1F3B4D" stroke-width="1.5" stroke-dasharray="5 5"/>
-              </svg>
-            </div>
-          </div>
-          <div class="plate-caption">
-            <span>3D Blur &middot; Texel-space soften across UV seams</span>
-            <span>Plate 02</span>
+          <div class="media-frame media-frame--cinema" data-media-slot="tool-blur">
+            <svg class="plate-svg" viewBox="0 0 1280 720" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <radialGradient id="b2-soft" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#F2E9D8" stop-opacity="0.96"/>
+                  <stop offset="65%" stop-color="#F2E9D8" stop-opacity="0.5"/>
+                  <stop offset="100%" stop-color="#F2E9D8" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <circle cx="640" cy="360" r="250" fill="#EFE6D5" stroke="#1E1814" stroke-opacity="0.16" stroke-width="1.5"/>
+              <rect x="430" y="250" width="420" height="28" rx="14" fill="#1F3B4D" fill-opacity="0.22"/>
+              <rect x="410" y="310" width="460" height="32" rx="16" fill="#C84B24" fill-opacity="0.25"/>
+              <rect x="410" y="378" width="460" height="32" rx="16" fill="#1F3B4D" fill-opacity="0.22"/>
+              <rect x="440" y="442" width="400" height="28" rx="14" fill="#C9933B" fill-opacity="0.25"/>
+              <path d="M640 110 V610" stroke="#C84B24" stroke-opacity="0.42" stroke-width="1.5" stroke-dasharray="7 6"/>
+              <circle class="svg-pulse" cx="640" cy="360" r="120" fill="url(#b2-soft)"/>
+              <circle class="svg-float" cx="640" cy="360" r="80" stroke="#1F3B4D" stroke-width="1.5" stroke-dasharray="5 5"/>
+            </svg>
           </div>
         </div>
       </section>
 
       <!-- =================================================================
-           03 — 3D SMUDGE (Flipped: 35% Notes Left / 65% Media Right)
+           3D SMUDGE
            ================================================================= -->
-      <section class="spread spread--folio">
+      <section class="spread spread--wash">
         <div class="container spread__asymmetric spread__asymmetric--flip reveal">
           <div>
-            <span class="chapter-num">03 &middot; Tool</span>
             <h2 class="chapter-title">3D <em>Smudge</em></h2>
             <p class="prose">
               Drags surface pigment along your 3D stroke across UV seams. <strong>Carry</strong>
@@ -238,61 +195,44 @@
             </div>
           </div>
 
-          <div>
-            <div class="plate-mat">
-              <div class="plate-frame" data-media-slot="tool-smudge">
-                <svg class="plate-svg" viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <circle cx="400" cy="250" r="184" fill="#EFE6D5" stroke="#1E1814" stroke-opacity="0.16" stroke-width="1.5"/>
-                  <path d="M400 66 V434" stroke="#C84B24" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="6 5"/>
-                  <circle cx="290" cy="266" r="46" fill="#1F3B4D" fill-opacity="0.82"/>
-                  <path class="svg-stroke-draw" d="M290 266 C348 220 404 214 452 248 C498 280 526 268 552 232" stroke="#1F3B4D" stroke-width="34" stroke-linecap="round" stroke-opacity="0.45"/>
-                  <path class="svg-stroke-draw" d="M300 266 C356 230 410 230 460 254 C496 270 524 258 550 234" stroke="#C9933B" stroke-width="10" stroke-linecap="round" stroke-opacity="0.72"/>
-                  <circle class="svg-float" cx="552" cy="232" r="28" stroke="#1E1814" stroke-width="1.5"/>
-                </svg>
-              </div>
-            </div>
-            <div class="plate-caption">
-              <span>3D Smudge &middot; Carry &amp; Swirl pigment along curves</span>
-              <span>Plate 03</span>
-            </div>
+          <div class="media-frame" data-media-slot="tool-smudge">
+            <svg class="plate-svg" viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="400" cy="250" r="184" fill="#EFE6D5" stroke="#1E1814" stroke-opacity="0.16" stroke-width="1.5"/>
+              <path d="M400 66 V434" stroke="#C84B24" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="6 5"/>
+              <circle cx="290" cy="266" r="46" fill="#1F3B4D" fill-opacity="0.82"/>
+              <path class="svg-stroke-draw" d="M290 266 C348 220 404 214 452 248 C498 280 526 268 552 232" stroke="#1F3B4D" stroke-width="34" stroke-linecap="round" stroke-opacity="0.45"/>
+              <path class="svg-stroke-draw" d="M300 266 C356 230 410 230 460 254 C496 270 524 258 550 234" stroke="#C9933B" stroke-width="10" stroke-linecap="round" stroke-opacity="0.72"/>
+              <circle class="svg-float" cx="552" cy="232" r="28" stroke="#1E1814" stroke-width="1.5"/>
+            </svg>
           </div>
         </div>
       </section>
 
       <!-- =================================================================
-           04 — 3D CLONE (65% Media Left / 35% Notes Right)
+           3D CLONE
            ================================================================= -->
       <section class="spread">
         <div class="container spread__asymmetric reveal">
-          <div>
-            <div class="plate-mat">
-              <div class="plate-frame" data-media-slot="tool-clone">
-                <svg class="plate-svg" viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <circle cx="400" cy="250" r="184" fill="#EFE6D5" stroke="#1E1814" stroke-opacity="0.16" stroke-width="1.5"/>
-                  <path d="M400 66 V434" stroke="#C84B24" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="6 5"/>
-                  <g transform="translate(304 222)">
-                    <circle r="34" fill="#C9933B" fill-opacity="0.88"/>
-                    <path d="M-18 0 H18 M0 -18 V18" stroke="#1F3B4D" stroke-width="2"/>
-                    <circle r="42" stroke="#1F3B4D" stroke-width="1.25" stroke-dasharray="4 4"/>
-                  </g>
-                  <path d="M346 222 C394 188 438 202 466 254" stroke="#1F3B4D" stroke-width="1.5" stroke-dasharray="5 5"/>
-                  <g transform="translate(496 274)">
-                    <circle r="34" fill="#C9933B" fill-opacity="0.78"/>
-                    <circle class="svg-float" r="42" stroke="#1E1814" stroke-width="1.5"/>
-                  </g>
-                  <text x="246" y="294" class="plate-svg__mono">SOURCE (NORMAL)</text>
-                  <text x="466" y="344" class="plate-svg__mono">TARGET</text>
-                </svg>
-              </div>
-            </div>
-            <div class="plate-caption">
-              <span>3D Clone &middot; Normal-aligned copy without view distortion</span>
-              <span>Plate 04</span>
-            </div>
+          <div class="media-frame" data-media-slot="tool-clone">
+            <svg class="plate-svg" viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="400" cy="250" r="184" fill="#EFE6D5" stroke="#1E1814" stroke-opacity="0.16" stroke-width="1.5"/>
+              <path d="M400 66 V434" stroke="#C84B24" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="6 5"/>
+              <g transform="translate(304 222)">
+                <circle r="34" fill="#C9933B" fill-opacity="0.88"/>
+                <path d="M-18 0 H18 M0 -18 V18" stroke="#1F3B4D" stroke-width="2"/>
+                <circle r="42" stroke="#1F3B4D" stroke-width="1.25" stroke-dasharray="4 4"/>
+              </g>
+              <path d="M346 222 C394 188 438 202 466 254" stroke="#1F3B4D" stroke-width="1.5" stroke-dasharray="5 5"/>
+              <g transform="translate(496 274)">
+                <circle r="34" fill="#C9933B" fill-opacity="0.78"/>
+                <circle class="svg-float" r="42" stroke="#1E1814" stroke-width="1.5"/>
+              </g>
+              <text x="246" y="294" class="plate-svg__mono">SOURCE (NORMAL)</text>
+              <text x="466" y="344" class="plate-svg__mono">TARGET</text>
+            </svg>
           </div>
 
           <div>
-            <span class="chapter-num">04 &middot; Tool</span>
             <h2 class="chapter-title">3D <em>Clone</em></h2>
             <p class="prose">
               <kbd>Ctrl + Click</kbd> anchors a source point viewed straight down its surface
@@ -318,15 +258,12 @@
       </section>
 
       <!-- =================================================================
-           05 — 3D FILL (Full-Width Cinema Band + Horizontal Ledger)
+           3D FILL
            ================================================================= -->
-      <section class="spread spread--folio">
+      <section class="spread spread--wash">
         <div class="container reveal">
           <div class="spread__cinema-head">
-            <div>
-              <span class="chapter-num">05 &middot; Tool</span>
-              <h2 class="chapter-title">3D <em>Fill</em></h2>
-            </div>
+            <h2 class="chapter-title">3D <em>Fill</em></h2>
             <p class="prose">
               Flood-fills across UV seams using perceptual OKLab color distance, or targets
               structural regions directly. Drag Linear or Radial gradients in <strong>OKLCH</strong>
@@ -334,27 +271,21 @@
             </p>
           </div>
 
-          <div class="plate-mat">
-            <div class="plate-frame plate-frame--cinema" data-media-slot="tool-fill">
-              <svg class="plate-svg" viewBox="0 0 1280 720" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <defs>
-                  <linearGradient id="f5-oklch" x1="380" y1="180" x2="900" y2="540" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#C84B24" stop-opacity="0.9"/>
-                    <stop offset="50%" stop-color="#C9933B" stop-opacity="0.88"/>
-                    <stop offset="100%" stop-color="#1F3B4D" stop-opacity="0.9"/>
-                  </linearGradient>
-                </defs>
-                <circle cx="640" cy="360" r="250" fill="url(#f5-oklch)" stroke="#1E1814" stroke-opacity="0.18" stroke-width="1.5"/>
-                <path d="M640 110 V610" stroke="#FBF8F1" stroke-opacity="0.48" stroke-width="1.5" stroke-dasharray="7 6"/>
-                <line x1="480" y1="264" x2="800" y2="456" stroke="#FBF8F1" stroke-width="2.25"/>
-                <circle cx="480" cy="264" r="10" fill="#FBF8F1" stroke="#1E1814" stroke-width="1.5"/>
-                <circle cx="800" cy="456" r="10" fill="#FBF8F1" stroke="#1E1814" stroke-width="1.5"/>
-              </svg>
-            </div>
-          </div>
-          <div class="plate-caption">
-            <span>3D Fill &middot; OKLab region flood &amp; OKLCH 3D gradients</span>
-            <span>Plate 05</span>
+          <div class="media-frame media-frame--cinema" data-media-slot="tool-fill">
+            <svg class="plate-svg" viewBox="0 0 1280 720" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="f5-oklch" x1="380" y1="180" x2="900" y2="540" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#C84B24" stop-opacity="0.9"/>
+                  <stop offset="50%" stop-color="#C9933B" stop-opacity="0.88"/>
+                  <stop offset="100%" stop-color="#1F3B4D" stop-opacity="0.9"/>
+                </linearGradient>
+              </defs>
+              <circle cx="640" cy="360" r="250" fill="url(#f5-oklch)" stroke="#1E1814" stroke-opacity="0.18" stroke-width="1.5"/>
+              <path d="M640 110 V610" stroke="#FBF8F1" stroke-opacity="0.48" stroke-width="1.5" stroke-dasharray="7 6"/>
+              <line x1="480" y1="264" x2="800" y2="456" stroke="#FBF8F1" stroke-width="2.25"/>
+              <circle cx="480" cy="264" r="10" fill="#FBF8F1" stroke="#1E1814" stroke-width="1.5"/>
+              <circle cx="800" cy="456" r="10" fill="#FBF8F1" stroke="#1E1814" stroke-width="1.5"/>
+            </svg>
           </div>
 
           <div class="ledger--horizontal">
@@ -379,12 +310,11 @@
       </section>
 
       <!-- =================================================================
-           06 — 3D MASK (Flipped: 35% Notes Left / 65% Media Right)
+           3D MASK
            ================================================================= -->
       <section class="spread">
         <div class="container spread__asymmetric spread__asymmetric--flip reveal">
           <div>
-            <span class="chapter-num">06 &middot; Tool</span>
             <h2 class="chapter-title">3D <em>Mask</em></h2>
             <p class="prose">
               Paints a greyscale protection mask (<code>Image.bristle_mask</code>) respected by
@@ -407,36 +337,25 @@
             </div>
           </div>
 
-          <div>
-            <div class="plate-mat">
-              <div class="plate-frame" data-media-slot="tool-mask">
-                <svg class="plate-svg" viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <circle cx="400" cy="250" r="184" fill="#EFE6D5" stroke="#1E1814" stroke-opacity="0.16" stroke-width="1.5"/>
-                  <ellipse cx="400" cy="250" rx="112" ry="74" transform="rotate(-14 400 250)" fill="#1E1814" fill-opacity="0.34" stroke="#1E1814" stroke-opacity="0.45" stroke-dasharray="5 5"/>
-                  <path class="svg-stroke-draw" d="M258 312 C330 290 468 214 542 184" stroke="#C84B24" stroke-width="28" stroke-linecap="round" stroke-opacity="0.72"/>
-                  <ellipse cx="400" cy="250" rx="112" ry="74" transform="rotate(-14 400 250)" fill="#1E1814" fill-opacity="0.22"/>
-                  <text x="350" y="255" class="plate-svg__mono" style="fill:#FBF8F1;">PROTECTED</text>
-                </svg>
-              </div>
-            </div>
-            <div class="plate-caption">
-              <span>3D Mask &middot; Non-destructive protection shield</span>
-              <span>Plate 06</span>
-            </div>
+          <div class="media-frame" data-media-slot="tool-mask">
+            <svg class="plate-svg" viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="400" cy="250" r="184" fill="#EFE6D5" stroke="#1E1814" stroke-opacity="0.16" stroke-width="1.5"/>
+              <ellipse cx="400" cy="250" rx="112" ry="74" transform="rotate(-14 400 250)" fill="#1E1814" fill-opacity="0.34" stroke="#1E1814" stroke-opacity="0.45" stroke-dasharray="5 5"/>
+              <path class="svg-stroke-draw" d="M258 312 C330 290 468 214 542 184" stroke="#C84B24" stroke-width="28" stroke-linecap="round" stroke-opacity="0.72"/>
+              <ellipse cx="400" cy="250" rx="112" ry="74" transform="rotate(-14 400 250)" fill="#1E1814" fill-opacity="0.22"/>
+              <text x="350" y="255" class="plate-svg__mono" style="fill:#FBF8F1;">PROTECTED</text>
+            </svg>
           </div>
         </div>
       </section>
 
       <!-- =================================================================
-           07 — PEN FLOW, STABILIZATION & DRAWING METHODS
+           PEN FLOW, STABILIZATION & DRAWING METHODS
            ================================================================= -->
-      <section id="pen-flow" class="spread spread--folio">
+      <section id="pen-flow" class="spread spread--wash">
         <div class="container reveal">
           <div class="spread__cinema-head">
-            <div>
-              <span class="chapter-num">07 &middot; Pen Flow</span>
-              <h2 class="chapter-title">StreamLine, Taper &amp; <em>Airbrush</em></h2>
-            </div>
+            <h2 class="chapter-title">StreamLine, Taper &amp; <em>Airbrush</em></h2>
             <p class="prose">
               <strong>StreamLine</strong> pulls the brush on a visible leash circle and catches up on
               pen-up. <strong>Taper</strong> thins stroke starts and ends (replayed cleanly on
@@ -444,23 +363,17 @@
             </p>
           </div>
 
-          <div class="plate-mat">
-            <div class="plate-frame plate-frame--cinema" data-media-slot="stroke-flow">
-              <svg class="plate-svg" viewBox="0 0 1280 720" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M180 480 C360 220 580 560 770 280 C890 150 1020 300 1090 260" stroke="#1E1814" stroke-opacity="0.16" stroke-width="2.5" stroke-dasharray="6 6"/>
-                <path class="svg-stroke-draw" d="M180 480 C360 232 572 528 748 304 C812 222 884 234 948 262" stroke="#C84B24" stroke-width="30" stroke-linecap="round" stroke-opacity="0.9"/>
-                <circle cx="1090" cy="260" r="82" stroke="#1F3B4D" stroke-width="1.75" stroke-dasharray="5 5" fill="rgba(31,59,77,0.05)"/>
-                <line x1="1090" y1="260" x2="948" y2="262" stroke="#1F3B4D" stroke-width="1.75"/>
-                <circle cx="1090" cy="260" r="6" fill="#1F3B4D"/>
-                <circle class="svg-float" cx="948" cy="262" r="11" fill="#C84B24" stroke="#FBF8F1" stroke-width="2.5"/>
-                <text x="165" y="544" class="plate-svg__mono">START TAPER</text>
-                <text x="1008" y="374" class="plate-svg__mono">LEASH CIRCLE</text>
-              </svg>
-            </div>
-          </div>
-          <div class="plate-caption">
-            <span>StreamLine leash, pen-up taper replay &amp; custom pressure curves</span>
-            <span>Plate 07</span>
+          <div class="media-frame media-frame--cinema" data-media-slot="stroke-flow">
+            <svg class="plate-svg" viewBox="0 0 1280 720" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M180 480 C360 220 580 560 770 280 C890 150 1020 300 1090 260" stroke="#1E1814" stroke-opacity="0.16" stroke-width="2.5" stroke-dasharray="6 6"/>
+              <path class="svg-stroke-draw" d="M180 480 C360 232 572 528 748 304 C812 222 884 234 948 262" stroke="#C84B24" stroke-width="30" stroke-linecap="round" stroke-opacity="0.9"/>
+              <circle cx="1090" cy="260" r="82" stroke="#1F3B4D" stroke-width="1.75" stroke-dasharray="5 5" fill="rgba(31,59,77,0.05)"/>
+              <line x1="1090" y1="260" x2="948" y2="262" stroke="#1F3B4D" stroke-width="1.75"/>
+              <circle cx="1090" cy="260" r="6" fill="#1F3B4D"/>
+              <circle class="svg-float" cx="948" cy="262" r="11" fill="#C84B24" stroke="#FBF8F1" stroke-width="2.5"/>
+              <text x="165" y="544" class="plate-svg__mono">START TAPER</text>
+              <text x="1008" y="374" class="plate-svg__mono">LEASH CIRCLE</text>
+            </svg>
           </div>
 
           <div class="methods-ledger">
@@ -489,35 +402,26 @@
       </section>
 
       <!-- =================================================================
-           08 — TIPS, GRAIN & WET MIX
+           TIPS, GRAIN & WET MIX
            ================================================================= -->
       <section id="engine" class="spread">
         <div class="container spread__asymmetric reveal">
-          <div>
-            <div class="plate-mat">
-              <div class="plate-frame" data-media-slot="wet-mix">
-                <svg class="plate-svg" viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <defs>
-                    <linearGradient id="wm-grad" x1="180" y1="160" x2="620" y2="340" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#C84B24"/>
-                      <stop offset="50%" stop-color="#C9933B"/>
-                      <stop offset="100%" stop-color="#1F3B4D"/>
-                    </linearGradient>
-                  </defs>
-                  <circle cx="400" cy="250" r="184" fill="#EFE6D5" stroke="#1E1814" stroke-opacity="0.16" stroke-width="1.5"/>
-                  <path class="svg-stroke-draw" d="M236 286 C312 192 486 308 564 214" stroke="url(#wm-grad)" stroke-width="52" stroke-linecap="round" stroke-opacity="0.85"/>
-                  <text x="278" y="388" class="plate-svg__mono">WET MIX &middot; TRIPLANAR GRAIN &middot; OKLCH</text>
-                </svg>
-              </div>
-            </div>
-            <div class="plate-caption">
-              <span>Wet Mix pickup, Fixed triplanar grain &amp; OKLCH color jitter</span>
-              <span>Plate 08</span>
-            </div>
+          <div class="media-frame" data-media-slot="wet-mix">
+            <svg class="plate-svg" viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="wm-grad" x1="180" y1="160" x2="620" y2="340" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#C84B24"/>
+                  <stop offset="50%" stop-color="#C9933B"/>
+                  <stop offset="100%" stop-color="#1F3B4D"/>
+                </linearGradient>
+              </defs>
+              <circle cx="400" cy="250" r="184" fill="#EFE6D5" stroke="#1E1814" stroke-opacity="0.16" stroke-width="1.5"/>
+              <path class="svg-stroke-draw" d="M236 286 C312 192 486 308 564 214" stroke="url(#wm-grad)" stroke-width="52" stroke-linecap="round" stroke-opacity="0.85"/>
+              <text x="278" y="388" class="plate-svg__mono">WET MIX &middot; TRIPLANAR GRAIN &middot; OKLCH</text>
+            </svg>
           </div>
 
           <div>
-            <span class="chapter-num">08 &middot; Brush Engine</span>
             <h2 class="chapter-title">Tips, grain &amp; <em>wet pigment</em></h2>
             <p class="prose">
               Measure radius in <strong>View</strong> (screen px), <strong>Object</strong> (3D
@@ -594,12 +498,11 @@
       </section>
 
       <!-- =================================================================
-           09 — STENCIL & SURFACE CONTROL
+           STENCIL & SURFACE CONTROL
            ================================================================= -->
-      <section id="stencil" class="spread spread--folio">
+      <section id="stencil" class="spread spread--wash">
         <div class="container spread__asymmetric spread__asymmetric--flip reveal">
           <div>
-            <span class="chapter-num">09 &middot; Precision</span>
             <h2 class="chapter-title">Stencil Gizmo &amp; <em>Surface Locks</em></h2>
             <p class="prose">
               Grab corners to scale, the top knob to rotate (<kbd>Ctrl</kbd> 15&deg; snap), or the
@@ -627,44 +530,35 @@
             </div>
           </div>
 
-          <div>
-            <div class="plate-mat">
-              <div class="plate-frame" data-media-slot="stencil-gizmo">
-                <svg class="plate-svg" viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <circle cx="400" cy="260" r="172" fill="#E8DEC9" stroke="#1E1814" stroke-opacity="0.16" stroke-width="1.5"/>
-                  <g transform="translate(400 260) rotate(-9)">
-                    <rect x="-106" y="-106" width="212" height="212" fill="rgba(251,248,241,0.45)" stroke="#1F3B4D" stroke-width="2"/>
-                    <circle cx="0" cy="0" r="56" stroke="#C84B24" stroke-width="4" stroke-opacity="0.82"/>
-                    <ellipse cx="0" cy="-32" rx="13" ry="24" fill="#1F3B4D" fill-opacity="0.72"/>
-                    <ellipse cx="0" cy="32" rx="13" ry="24" fill="#1F3B4D" fill-opacity="0.72"/>
-                    <ellipse cx="-32" cy="0" rx="24" ry="13" fill="#1F3B4D" fill-opacity="0.72"/>
-                    <ellipse cx="32" cy="0" rx="24" ry="13" fill="#1F3B4D" fill-opacity="0.72"/>
-                    <line x1="0" y1="-106" x2="0" y2="-146" stroke="#1F3B4D" stroke-width="2"/>
-                    <circle cx="0" cy="-146" r="8" fill="#C84B24" stroke="#1F3B4D" stroke-width="1.5"/>
-                    <circle cx="-106" cy="-106" r="7" fill="#FBF8F1" stroke="#1F3B4D" stroke-width="1.5"/>
-                    <circle cx="106" cy="-106" r="7" fill="#FBF8F1" stroke="#1F3B4D" stroke-width="1.5"/>
-                    <circle cx="106" cy="106" r="7" fill="#FBF8F1" stroke="#1F3B4D" stroke-width="1.5"/>
-                    <circle cx="-106" cy="106" r="7" fill="#FBF8F1" stroke="#1F3B4D" stroke-width="1.5"/>
-                    <circle cx="0" cy="0" r="6" fill="#1F3B4D"/>
-                  </g>
-                </svg>
-              </div>
-            </div>
-            <div class="plate-caption">
-              <span>On-screen Stencil gizmo &middot; Move, Scale, Rotate &amp; Stamp</span>
-              <span>Plate 09</span>
-            </div>
+          <div class="media-frame" data-media-slot="stencil-gizmo">
+            <svg class="plate-svg" viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="400" cy="260" r="172" fill="#E8DEC9" stroke="#1E1814" stroke-opacity="0.16" stroke-width="1.5"/>
+              <g transform="translate(400 260) rotate(-9)">
+                <rect x="-106" y="-106" width="212" height="212" fill="rgba(251,248,241,0.45)" stroke="#1F3B4D" stroke-width="2"/>
+                <circle cx="0" cy="0" r="56" stroke="#C84B24" stroke-width="4" stroke-opacity="0.82"/>
+                <ellipse cx="0" cy="-32" rx="13" ry="24" fill="#1F3B4D" fill-opacity="0.72"/>
+                <ellipse cx="0" cy="32" rx="13" ry="24" fill="#1F3B4D" fill-opacity="0.72"/>
+                <ellipse cx="-32" cy="0" rx="24" ry="13" fill="#1F3B4D" fill-opacity="0.72"/>
+                <ellipse cx="32" cy="0" rx="24" ry="13" fill="#1F3B4D" fill-opacity="0.72"/>
+                <line x1="0" y1="-106" x2="0" y2="-146" stroke="#1F3B4D" stroke-width="2"/>
+                <circle cx="0" cy="-146" r="8" fill="#C84B24" stroke="#1F3B4D" stroke-width="1.5"/>
+                <circle cx="-106" cy="-106" r="7" fill="#FBF8F1" stroke="#1F3B4D" stroke-width="1.5"/>
+                <circle cx="106" cy="-106" r="7" fill="#FBF8F1" stroke="#1F3B4D" stroke-width="1.5"/>
+                <circle cx="106" cy="106" r="7" fill="#FBF8F1" stroke="#1F3B4D" stroke-width="1.5"/>
+                <circle cx="-106" cy="106" r="7" fill="#FBF8F1" stroke="#1F3B4D" stroke-width="1.5"/>
+                <circle cx="0" cy="0" r="6" fill="#1F3B4D"/>
+              </g>
+            </svg>
           </div>
         </div>
       </section>
 
       <!-- =================================================================
-           10 — BRUSH LIBRARY, IMPORTERS & BRISTLE STUDIO
+           BRUSH LIBRARY, IMPORTERS & BRISTLE STUDIO
            ================================================================= -->
       <section id="library" class="spread">
         <div class="container studio-columns reveal">
           <div>
-            <span class="chapter-num">10 &middot; Workflow</span>
             <h2 class="chapter-title">Bristle Studio &amp; <em>Asset Shelf</em></h2>
             <p class="prose">
               <kbd>Right-Click</kbd> anywhere in the viewport to open the categorized Bristle Studio.
@@ -689,7 +583,6 @@
           </div>
 
           <div>
-            <span class="chapter-num">Importers &amp; Palettes</span>
             <h2 class="chapter-title">Bring your <em>brush packs</em></h2>
             <p class="prose">
               Import <strong>Procreate</strong> (<code>.brushset</code>, <code>.brush</code>),
@@ -712,15 +605,12 @@
       </section>
 
       <!-- =================================================================
-           11 — KEYMAP LEDGER
+           KEYMAP LEDGER
            ================================================================= -->
-      <section id="keys" class="spread spread--folio">
+      <section id="keys" class="spread spread--wash">
         <div class="container reveal">
           <div class="spread__cinema-head" style="margin-bottom: 1.5rem;">
-            <div>
-              <span class="chapter-num">11 &middot; Reference</span>
-              <h2 class="chapter-title">Keymap <em>Ledger</em></h2>
-            </div>
+            <h2 class="chapter-title">Shortcuts</h2>
             <p class="marginalia">
               Follows Blender's Texture Paint conventions so your muscle memory carries straight over.
             </p>

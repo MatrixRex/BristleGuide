@@ -29,7 +29,7 @@ function initMediaPlates() {
     const key = el.dataset.mediaSlot;
     if (!key) return;
     if (MEDIA_SLOTS[key]?.src) {
-      renderMediaSlot(el, key, '');
+      renderMediaSlot(el, key);
     }
   });
 }
@@ -45,6 +45,9 @@ function initNavigation() {
     .map((a) => a.getAttribute('href')?.replace('#', ''))
     .filter(Boolean);
 
+  // Include #top so nav clears active state when scrolled at the hero
+  const observeIds = ['top', ...targets];
+
   if ('IntersectionObserver' in window) {
     const sectionObserver = new IntersectionObserver(
       (entries) => {
@@ -57,10 +60,10 @@ function initNavigation() {
           }
         }
       },
-      { rootMargin: '-35% 0px -50% 0px', threshold: 0 }
+      { rootMargin: '-38% 0px -52% 0px', threshold: 0 }
     );
 
-    targets.forEach((id) => {
+    observeIds.forEach((id) => {
       const el = document.getElementById(id);
       if (el) sectionObserver.observe(el);
     });

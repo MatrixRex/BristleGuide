@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Bristle — Visual-First Editorial Art-Book Stylesheet
+   Bristle — Full-Bleed Paper & Visual Art-Book Stylesheet
    ========================================================================== */
 
 *,
@@ -10,7 +10,7 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--paper-ground);
+  background-color: #F4EDE0;
   color: var(--ink-primary);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -19,21 +19,13 @@ html {
 
 body {
   margin: 0;
-  background-color: var(--paper-ground);
+  background-color: #F4EDE0;
+  background-image: url('../assets/paper.jpg');
+  background-repeat: repeat;
+  background-size: 560px auto;
   color: var(--ink-primary);
   line-height: 1.65;
   overflow-x: hidden;
-}
-
-/* Fixed subtle cotton-paper grain overlay */
-.paper-grain {
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-grain);
-  pointer-events: none;
-  opacity: 0.032;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 220px 220px;
 }
 
 img,
@@ -66,7 +58,7 @@ kbd {
   font-weight: 500;
   line-height: 1.3;
   color: var(--ink-primary);
-  background: var(--paper-plate);
+  background: rgba(251, 248, 241, 0.78);
   border: 1px solid var(--ink-rule-strong);
   border-bottom-width: 2px;
   border-radius: 5px;
@@ -94,18 +86,8 @@ h3 {
   margin: 0;
 }
 
-.chapter-num {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--pigment-vermilion);
-  margin-bottom: 0.65rem;
-}
-
 .chapter-title {
-  font-size: clamp(2.35rem, 4.4vw, 3.85rem);
+  font-size: clamp(2.4rem, 4.4vw, 3.9rem);
   margin-bottom: 1.1rem;
 }
 
@@ -133,17 +115,16 @@ h3 {
   line-height: 1.55;
 }
 
-/* Editorial Spreads */
+/* Editorial Spreads — paper texture shows through everywhere */
 .spread {
   padding-block: clamp(5rem, 8vw, 7.5rem);
   border-top: 1px solid var(--ink-rule);
 }
 
-.spread--folio {
-  background-color: var(--paper-folio);
+.spread--wash {
+  background-color: rgba(224, 211, 188, 0.28);
 }
 
-/* Asymmetric 65 / 35 spreads */
 .spread__asymmetric {
   display: grid;
   grid-template-columns: 1.65fr 1fr;
@@ -155,7 +136,6 @@ h3 {
   grid-template-columns: 1fr 1.65fr;
 }
 
-/* Cinematic full-width spread */
 .spread__cinema-head {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -164,7 +144,7 @@ h3 {
   margin-bottom: 2.25rem;
 }
 
-/* Hairline Ledger (key-value rows directly on paper, no boxes) */
+/* Hairline Ledger */
 .ledger {
   margin-top: 1.75rem;
   border-top: 1px solid var(--ink-rule);
@@ -210,35 +190,20 @@ h3 {
 }
 
 /* ==========================================================================
-   Matted Visual Plates (Full-Frame Video/Image or Editorial SVG)
+   Clean Media Frames (No Boxy Double-Mat Borders)
    ========================================================================== */
 
-.plate-mat {
-  background: var(--paper-mat);
-  border: 1px solid var(--ink-rule);
-  border-radius: var(--radius-mat);
-  padding: 6px;
-  box-shadow: var(--shadow-plate);
-}
-
-.plate-frame {
-  border-radius: var(--radius-plate);
+.media-frame {
+  border-radius: 10px;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 22% 18%, rgba(201, 147, 59, 0.08), transparent 55%),
-    linear-gradient(180deg, #FCF9F3 0%, #F4EDDD 100%);
+  border: 1px solid rgba(30, 24, 20, 0.10);
+  background: rgba(251, 248, 241, 0.55);
   aspect-ratio: 16 / 10;
   position: relative;
 }
 
-.plate-frame--cinema {
+.media-frame--cinema {
   aspect-ratio: 16 / 9;
-}
-
-.plate-frame--hero {
-  aspect-ratio: 16 / 9;
-  max-height: 66dvh;
-  width: 100%;
 }
 
 .media-plate__media,
@@ -246,14 +211,12 @@ h3 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.025);
+  transform: scale(1.02);
   transition: transform 1100ms var(--ease-spring);
 }
 
 .is-visible .media-plate__media,
-.is-visible .plate-svg,
-.atf .media-plate__media,
-.atf .plate-svg {
+.is-visible .plate-svg {
   transform: scale(1);
 }
 
@@ -262,17 +225,6 @@ h3 {
   font-size: 11px;
   letter-spacing: 0.14em;
   fill: var(--ink-marginalia);
-}
-
-.plate-caption {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem;
-  margin-top: 0.85rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--ink-marginalia);
 }
 
 /* Subtle SVG animations */
@@ -332,7 +284,7 @@ h3 {
   gap: 0.4rem;
   padding: 0.38rem 0.5rem 0.38rem 0.85rem;
   border-radius: var(--radius-pill);
-  background: rgba(251, 248, 241, 0.82);
+  background: rgba(251, 248, 241, 0.84);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--ink-rule-strong);
@@ -487,34 +439,63 @@ h3 {
 .mobile-drawer.is-open li:nth-child(6) .mobile-drawer__link { transition-delay: 275ms; }
 
 /* ==========================================================================
-   Above-the-Fold (ATF) — Full-Frame Visual Opening
+   Above-the-Fold (ATF) — True Full-Screen Edge-to-Edge Visual Opening
    ========================================================================== */
 
 .atf {
+  position: relative;
+  width: 100%;
   min-height: 100dvh;
+  height: 100dvh;
+  overflow: hidden;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding-top: 5.5rem;
-  padding-bottom: 2.5rem;
+  align-items: flex-end;
 }
 
-.atf__stage {
-  margin-block: 1.25rem;
+.atf__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
 }
 
-.atf__bottom {
+.atf__backdrop .media-plate__media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.015);
+  transition: transform 1400ms var(--ease-spring);
+}
+
+.atf__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(244, 237, 224, 0.14) 0%,
+    rgba(244, 237, 224, 0.0) 42%,
+    rgba(244, 237, 224, 0.72) 78%,
+    rgba(244, 237, 224, 0.96) 100%
+  );
+}
+
+.atf__content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding-bottom: clamp(2rem, 5vh, 3.75rem);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-end;
   gap: 1.5rem;
-  padding-top: 1.25rem;
 }
 
 .atf__title {
-  font-size: clamp(2.85rem, 6vw, 5.25rem);
-  line-height: 0.96;
+  font-size: clamp(3rem, 6.5vw, 5.75rem);
+  line-height: 0.95;
+  color: var(--ink-primary);
 }
 
 .atf__title em {
@@ -530,7 +511,7 @@ h3 {
   font-size: 0.74rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--ink-marginalia);
+  color: var(--ink-secondary);
   padding-bottom: 0.35rem;
   border-bottom: 1px solid var(--ink-rule-strong);
   transition: color var(--dur-fast) var(--ease-spring);
@@ -541,7 +522,7 @@ h3 {
 }
 
 /* ==========================================================================
-   Editorial Open-Paper Lists & Indices (No Boxes)
+   Editorial Open-Paper Lists & Indices
    ========================================================================== */
 
 .methods-ledger {
@@ -618,7 +599,7 @@ h3 {
 }
 
 /* ==========================================================================
-   Keymap Ledger (Minimal Underline Filter Tabs + Two-Column Hairline Rows)
+   Keymap Ledger
    ========================================================================== */
 
 .tab-bar {
@@ -686,7 +667,7 @@ h3 {
 }
 
 /* ==========================================================================
-   Scroll Entry Reveals (GPU-only transform & opacity)
+   Scroll Entry Reveals
    ========================================================================== */
 
 .reveal {
@@ -744,10 +725,7 @@ h3 {
     grid-template-columns: 1fr;
   }
 
-  .ledger--horizontal {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
+  .ledger--horizontal,
   .methods-ledger {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -760,11 +738,6 @@ h3 {
 
   .nav-burger {
     display: inline-flex;
-  }
-
-  .plate-frame--hero {
-    aspect-ratio: 4 / 3;
-    max-height: none;
   }
 
   .ledger--horizontal,
